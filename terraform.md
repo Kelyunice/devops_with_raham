@@ -2305,8 +2305,23 @@ STEP-5: RUN PLAN & APPLY COMMANDS (terraform plan && terraform apply)
 									  0 patch version
                   when writing the code you that specify to dev the min required version
 				                      include required_version = ">=1.15.0"
+				  this block is also known as the SETTINGS BLOCK OR CONFIGURATION BLOCK and starts with
+				                    terraform {
+									  required_version = ">+1.19.0"
+									  required_providers {
+									    aws = {
+										  source  = "hashicorp/aws"
+										  version = "<6.74.0"
+										}
+										and you can include multiple providers as well
 
-
+             - If you don't specify your VPC aws automatically assigns the default vpc. the get the vpc code search ( terraform aws vpc code
+			 - If you have a word that continously repeat itself you can define it as an env in local bloc
+			                             local {
+										   env = "dev"
+										 }
+			- If you want to know what your internal structure looks like
+			                             terraform graph
 
 
 
