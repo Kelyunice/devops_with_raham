@@ -2385,6 +2385,7 @@ STEP-5: RUN PLAN & APPLY COMMANDS (terraform plan && terraform apply)
 
                 to initialize a workspace env
 				      terraform workspace dev
+					  terraform apply -auto-approve -var-file="dev.tfvars"
 					  
 
 
