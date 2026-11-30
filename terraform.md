@@ -2389,6 +2389,15 @@ STEP-5: RUN PLAN & APPLY COMMANDS (terraform plan && terraform apply)
 			    To switch from one workspace to another
 				       terraform workspace select (name of  workspace)
 
+				1- terraform workspace list: to list the workspace
+				2- terraform workspace new dev: to create workspace
+				3- terraform workspace show: to show current workspace
+				4- terraform workspace select dev: to switch to dev workspace
+				5- terraform workspace delete dev: to delete dev workspace
+
+				Always empty the workspace before deleting, and you cannot delete a current workspace while in the workspace you need to switch and delete.
+				We cannot also delete a default workspace
+
 
 
 
