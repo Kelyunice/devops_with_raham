@@ -2365,7 +2365,14 @@ STEP-5: RUN PLAN & APPLY COMMANDS (terraform plan && terraform apply)
 				  5- OBJECT: Group of named attributes e.g {name= "app". size= "2"}
 				  6- MAP: Key-value pairs e.g {env = "dev", tier = "1"}
 				  7- TUPLE : ordered list with different data types  e.g ["app",2,true]
+===============================================================================================
 
+                            TFVARS
+
+				when we have multiple configurations for terraform to create resource, we use tfvars to store different configurations. 
+				pass the tfvars while apply command to take the values of that file
+				By default terraform will pick values from terraform.tfvars
+				Alternatively: terraform.tfvars.json
 
 
 
