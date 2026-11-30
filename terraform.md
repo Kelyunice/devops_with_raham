@@ -2322,6 +2322,74 @@ STEP-5: RUN PLAN & APPLY COMMANDS (terraform plan && terraform apply)
 										 }
 			- If you want to know what your internal structure looks like
 			                             terraform graph
+====================================================================================================
+                    OUTPUT BLOCK
+
+		    - This block is used to print out the public or private ip of our vm if we don't want to log in to console. It must be specified 
+			   in the instance block and subnet block during creating of the instance
+=======================================================================================================
+
+                           TERRAFORM VARIABLES
+
+			- This is used when output changes all the time. We have 3 types of variables. Here if you want to create multiple servers you
+			   can specify the resource in your main.tf,
+                           count            = var.instance_count,
+                           ami              = var.ami_id
+						   instance_type    = var.instance_type
+			   
+			               create a file ==>> anything.tf and write that resource block as a varaible block of that file                                            
+						   variable "instance_count" {
+						     description = "Number of instance to create"
+							 type        = number
+							 default     = 1
+						   }
+
+                            define the ami block in var file
+							variable "ami_id" {
+							   default    = "ami-ahahahahah"
+							}
+
+			                variable "instance_type" {
+							  default      = "t3.micro"
+							}
+							
+			      1- INPUT VARIABLES
+				  2- OUTPUT VARIABLES
+				  3- LOCAL VALUES
+
+			- DATA TYPES 
+			      1- STRING
+				  2- NUMBER
+				  3- BOOL
+				  4- LIST
+				  5- OBJECT
+
+
+
+
+
+
+
+
+
+				  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+										 
 
 
 
