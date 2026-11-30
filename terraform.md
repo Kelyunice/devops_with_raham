@@ -2369,11 +2369,16 @@ STEP-5: RUN PLAN & APPLY COMMANDS (terraform plan && terraform apply)
 
                             TFVARS
 
-				when we have multiple configurations for terraform to create resource, we use tfvars to store different configurations. 
+				when we have multiple configurations for terraform to create resource for example dev is diff from test which is diff from UAT,
+				also diff from prod, we use tfvars to store different configurations. 
 				pass the tfvars while apply command to take the values of that file
 				By default terraform will pick values from terraform.tfvars
 				Alternatively: terraform.tfvars.json
 
+                Terraform has a concept called workspaces
+				It allows you to maintain multiple environments (e.g dev, test, prod) using the same terraform configuration but with different states.
+				Here each workspace has its own state file (terraform.tfstate.d folder)
+				Resources created/managed in one workspace do not affect other workspaces.
 
 
 
