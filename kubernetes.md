@@ -23,6 +23,16 @@
               What happens if the API Server goes down for five minutes?
 
 
+                     Activity                                             	Expected result
+                   Existing Pods	                                        Continue running.
+                   Existing application traffic	                          Generally continues.
+                   Create new Pods	                                      Not possible through the API.
+                   Scale deployments	                                    Cannot be managed through the API.
+                   Schedule new Pods	                                    Scheduler cannot access the API to assign them.
+                   kubectl commands	                                      Most management commands fail.
+                   Existing containers	                                  Continue running unless another issue affects them.
+
+
          A. Do running Pods keep serving traffic while the API server is down?
 
              Yes. Existing Pods can continue running and serving traffic because they run on worker nodes. They don't need the API server for every request.
