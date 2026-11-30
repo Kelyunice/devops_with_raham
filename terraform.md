@@ -2358,11 +2358,13 @@ STEP-5: RUN PLAN & APPLY COMMANDS (terraform plan && terraform apply)
 				  3- LOCAL VALUES
 
 			- DATA TYPES 
-			      1- STRING
-				  2- NUMBER
-				  3- BOOL
-				  4- LIST
-				  5- OBJECT
+			      1- STRING: text value e.g "dev', "us-southeast=1"
+				  2- NUMBER: numeric value  e.g 2, 300
+				  3- BOOL: true or false
+				  4- LIST: ordered collection of values ["t3.micro", "t2.micro"]
+				  5- OBJECT: Group of named attributes e.g {name= "app". size= "2"}
+				  6- MAP: Key-value pairs e.g {env = "dev", tier = "1"}
+				  7- TUPLE : ordered list with different data types  e.g ["app",2,true]
 
 
 
