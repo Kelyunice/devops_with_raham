@@ -2374,12 +2374,18 @@ STEP-5: RUN PLAN & APPLY COMMANDS (terraform plan && terraform apply)
 				pass the tfvars while apply command to take the values of that file
 				By default terraform will pick values from terraform.tfvars
 				Alternatively: terraform.tfvars.json
+===================================================================================================
 
+                            TERRAFORM WORKSPACE
+							
                 Terraform has a concept called workspaces
 				It allows you to maintain multiple environments (e.g dev, test, prod) using the same terraform configuration but with different states.
 				Here each workspace has its own state file (terraform.tfstate.d folder)
 				Resources created/managed in one workspace do not affect other workspaces.
 
+                to initialize a workspace env
+				      terraform workspace dev
+					  
 
 
 
