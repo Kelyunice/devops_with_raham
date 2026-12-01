@@ -95,8 +95,13 @@
              each quaterly release point for the enterprise-gated build-patches to that specific release get cherry-picked onto the release branch 
              rather than requiring a full re-lease from trunk.
 
+        Q13- How would you safely chnage every commit's author email in history (e.g after a company email migration) without breaking GPG-signed 
+            commits that already exist?
 
-
+            Rewriting a signed commit invalidates it's signature, since the signature covers the commit's content including author info-there's no way 
+            to preserve validity while changing the email. The realistic approach is to accept that historical signed commits will show as unsigned/invalid 
+            post-rewrite, document why, and ensure the mapping (via mailmap file, which doesn't rewrite history at all) is used instead wherever signature 
+            preservation actually matters.
 
 
 
