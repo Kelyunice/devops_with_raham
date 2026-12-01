@@ -51,9 +51,12 @@
           Since it's squashed into one commit, you cannot selectively unwind parts of it- you're choosing between a full revert (breaking the 50 dependent commits,                   requiring cascading fixes) or a forward-fix that patches the specific buy in place without touching the API surface others now rely on. In practice, a
           targeted forward -fix is almost always safer at this point than reverting into a tangle of dependent commits.
 
+       Q7- You're debugging a prod incident and need to know exactly what code was deployed at 3:14 AM last Tuesday, but tags are only cut at release time, 
+           not per-deploy. How do you reconstruct this?
 
-
-
+           If the the CI?CD pipeline records the deployed commit SHA in deployment logs or an artifact registry, that's the ground truth-cross-reference the
+           deploy timestamp against those logs rather than trying to infer it from Git history alone. This is also the argument for tagging or annotating every
+           prod deploy automatically in the pipeline, precisely so this reconstruction doesn't require guesswork.
 
 
 
