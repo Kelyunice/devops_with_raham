@@ -31,6 +31,28 @@
            to manually reconcile those dependents in the revert commit itself rather than reverting them too.
 
 
+       Q4- A rebase gone wrong on a shared release branch has caused 15 engineers' local branches to diverge widely from origin. What's your recovery plan for 
+            the team, not just for yourself?
+
+           Restore the release branch to its correct pre-rebase state on the remote using reflog from whoever has it, then broadcast clear instructions: everyone
+           should NOT attempt to merge or rebase their local divergent copies, but instaed backup any local unpushed work to a temp branch and hard-reset their 
+           local branch to match the corrected remote. Trying to reconcile 15 individually diverged histories manually is far riskier than a coordinated reset.
+
+       Q5- During an incident, you need to deploy a hotfix but your CI is blocked because main has an unrelated failing test from someone's else's merge. 
+           How do you get the fix out safely without disabling CI checks entirely?
+
+          Branch the hotfix off the last known-good commit(before the broken merge) rather than off current main, run it through CI on that base, and deploy
+          directly from that branch or tag-bypassing the broken main temporarily. In parallel , fix or revert the unrelated failure on main so it's unblocked
+          for everyone else, rather than disabling required status checks org-wide, which would remove the safety net for other in-flight changes too.
+
+
+
+
+
+
+
+
+
 
 
 
