@@ -1,6 +1,11 @@
 
        Q1- A teammate force-pushed over main, wiping out the last 6 hours of merged commits from three other engineers. Walk me through your recovery process ,
            and what has to be true for this to fully work?
+
+           immediately lock the branch(branch protection or temprary block) to stop further pushes. Recover hinges on reflog: anyone who had the old main checked 
+           out locally still has the pre-force-push commit in their own reflog, so 'git reflog' plus 'git reset --hard <old-hash> on any teammate's machine,
+           followed by a corrected force-push, restores it. This only works if at least one collaborator's local reflog or remote-tracking ref still references 
+           the lost commit before Git's garbage collector reclaims it.
        
            git reflog = Find previous commit positions. Records where your Git HEAD and branch references have previously pointed.
            Recovery hinges on reflog	= Means recovery often depends on finding the previous commit in the reflog
