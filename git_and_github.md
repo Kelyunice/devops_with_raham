@@ -66,8 +66,34 @@
           deploy from release, and enough automated test coverage that merging directly to main daily doesn't itself become risky. Migrating branching 
           strategy without those prerequisites just moves the pain elsewhere.
 
+       Q9- Your org has 100 of microservices repos. Would you ever justify a monorepo migration, and what would actually change operationally, not just 
+           structurally?
+
+           It's justified when cross-service atomic changes (like a shared API contract update touching a dozen services) are frequent and painful to coordinate
+           across separate repos and separate PRs/releases. Operationally, though , it demands investment in tooling most teams underestimate-sparse checkout or
+           partial clone so engineers aren't downloading the whole codebase, path-based CI so a change to one service doesn't trigger every service's pipeline,
+           and CODEOWNERS -based access control to replace repo-level permission boundaries.
+
+       Q10- A hotfix needs to go through 3 different currently-supported release branches, without triple-implementing it
+
+           Implemet the fix once on the oldest affected release branch (or a dedicated hotfix branch off it) , then use 'git cherry-pick' to aplly that same 
+           commit onto the other release branches, resolving any branch-specific conflicts individually. This keeps the actual logic change authored once 
+           while adapting only what differs per branch
+
+       Q11- How do you handle a situation where 2 teams need different branch protection strictness on the same monorepo-one wants "requires 2", another 
+             is fine with 1 reviewer?
+
+            Github's branch protection is repo/branch-scoped, not path-scoped by default, so this typically requires a CODEOWNER"S-driven review 
+            requirement combined with "Require review from Code Owners" -mapping each team's paths to their own reviewer group with a review-count policy
+            enforced by convention, or splitting into separate repos if truly independent governance is required at the platform level.
 
 
+        Q12- How would you structure Git tags and branches to support both continuous deployment to staging and quarterly gated release to enterprise 
+             customers from the same codebase?
+
+             Trunk-based dev with every merge to main auto deploying to staging, combines with cutting a release branch and annotated version tag at
+             each quaterly release point for the enterprise-gated build-patches to that specific release get cherry-picked onto the release branch 
+             rather than requiring a full re-lease from trunk.
 
 
 
