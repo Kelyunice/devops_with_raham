@@ -58,9 +58,13 @@
            deploy timestamp against those logs rather than trying to infer it from Git history alone. This is also the argument for tagging or annotating every
            prod deploy automatically in the pipeline, precisely so this reconstruction doesn't require guesswork.
 
+       Q8- You're joining a 60 engineer org still using long-lived Git Flow branches, causing painful merge weeks before each release. How would you make 
+           the case for moving to trunk-based development, and what would you need in place first?
 
-
-
+          The case is quantifiable: measure current integration pain-merge conflict frequency, time-to-merge, release-week incident rate-and show trunk-based 
+          dev short-lived branches reduce divergence. But it's not just a branch changing: you need robust CI gating every merge, feature flags to decouple 
+          deploy from release, and enough automated test coverage that merging directly to main daily doesn't itself become risky. Migrating branching 
+          strategy without those prerequisites just moves the pain elsewhere.
 
 
 
