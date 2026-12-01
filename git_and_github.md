@@ -21,3 +21,18 @@
             than personal preference. Since both approaches are legitimate depending on context. Make a time-boxed decision, document the reasoning so it isn't 
             relitigated every sprint, and treat it as a reversible: commit to revisiting it after a set period if it's genuinely causing measurable pain, rather 
             than letting the disagreement block the team indefinitely.
+
+       Q3- Your CI/CD pipeline auto-deploys on merge to main. Someone accidentally merged a broken PR that's now live in production, and 10 more commits have 
+           landed on main since. How do you undo just the bad change without reverting everything after it?
+
+
+           Use 'git revert' targeting just the bad commit (or merge commit, with -m 1 to specify the mainline parent), which creates a new commit undoing 
+           only that change while leaving everything after in intact. If later commits depend on the bad change's API , a plain revert will conflict, so you'd need 
+           to manually reconcile those dependents in the revert commit itself rather than reverting them too.
+
+
+
+
+
+
+
