@@ -173,13 +173,26 @@
              why unrelated changes to different parts of the same file almost always merge cleanly, while overlapping edits don't.
 
 
+        Q23- Explain the trade-off between a monorepo with strict CODEOWNERS-based access control versus fully separate repos with real permission boundaries.
 
+             CODEOWNERS enforces review requirements per path but doesn't actually prevent someone with repo write access from reading or modifying code 
+             outside their team's area. It's a review gate, not a security boundary. separate repos give real, enforceable read/write permission boundaries 
+             at the platform level, which matters when teams need genuine confidentiality between codebases, not just organized review routing.
 
+        Q24- A monorepo's CI takes 45 minutes because it always builds everything. How would you diagnose whether the fix is caching, parallelization, or 
+             fundamentally rethinking the build gragh?
 
+             First profile where the 45 minute actually goes-if it's mostly redundant recompilation of unchnaged modules, caching (like remote build caching
+             keyed by content hash) is the fix, if it's serial execution of independent, already-fast steps, parallelization across more runners helps, but if
+             unrelated changes routine trigger full rebuilds because the build graph doesn't track fine-grained dependencies, no amount of caching or 
+             parallelilism fixes the underlying problem. You need a build system that understangs the actual dependency graph, like Bazel.
 
+         Q25- How would you enforce that a change to a shared library in a monorepo automatically runs the test suites of every consuming service, without 
+             running every service's test on every unrelated change?
 
-
-
+             This requires a dependency aware CI system, either a purpose-built build tool with an explicit dependency graph, or a CI configuration that
+             maintains a manually- or tool-generated map of which paths' changes should trigger which downstream test suites, so 'affected tests' are 
+             computed per-PR rather than statically defined per folder.
 
 
 
