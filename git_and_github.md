@@ -137,14 +137,40 @@
              A mirror clone copies every ref exactly as-is, including all remote-tracking branches as regular branches, and without setting up a working directory.                      Essentially a byte-for-byte replica suitable for full backups or migrating a repository to a new host. A normal clone sets up a single local branch 
              tracking the default remote branch and a working directory for actual development, which is a very different, much smaller subset of the original refs.
 
+        Q19- You get a merge conflict where the file shows as conflicted, but there are no conflict markers visible when you open it. What's likely going on?
 
+             This usually means it's a binary file conflict, or a file where .gitattributes defines a custom merge driver. Git can't insert text conflict markers
+             into binary content, so it just flags the file as conflicted and leaves both versions accessible via 'git show :2:file' and ':3:file' (ours/theirs)
+             for you to manually choose or merge outside Git's normal text-conflict flow.
 
+       Q20- What's a 'conflict of conflicts' scenario during a multi-commit rebase, and what;s your strategy for handling it efficiently instead of resolving 
+            each commit's conflict from scratch?
 
+            It's when the same lines conflict repeatedly across several commits being replayed in sequence, forcing you to resolve essentially the same conflict
+            multiple times as the rebase pauses at each one. Using 'git rebase --rerere autoupdate' with rerere (reuse recorded resolution0 enabled lets Git
+            remember how you resolved the first occurrence and automatically apply the same resolution to subsequent identical conflicts
 
+            git config --global rerere.enabled true
 
+            git rebase --rerere-autoupdate main
 
+               - rebase = Reapply commits on a new base.
+               - rerere = Remember previous conflict resolutions.
+               - autoupdate = Automatically stage reused resolutions.
 
+        Q21- Why can 'git merge --no-ff' produce a different, sometimes confusing result compared to a regular fast-forwardable merge, even when there's no 
+             actual conflict?
 
+             --no-ff forces a merge commit even when a fast-forward was possible, meaning the resulting history explicitly shows the branch and merge point 
+             rather than a flat, linear sequence - this is often desirable for traceable, but engineers expecting a silent. invisible fast-forward can be 
+             confused to suddenly see a merge commit and a slightly different graph shape than they anticipated
+
+        Q22- During a three-way merge, what does Git actually compute to decide what count's as "a change' worth flagging as a conflict, versus safely
+             auto-merging?
+
+             Git compares each side's version against the common ancestor (merge base) line by line. If only one side changed a given region relative to
+             the ancestor, it auto-applies that side's change. If both sides changed the same region differently, that's flagged as a conflict. This is
+             why unrelated changes to different parts of the same file almost always merge cleanly, while overlapping edits don't.
 
 
 
