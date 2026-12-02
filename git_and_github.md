@@ -118,4 +118,11 @@
             generating entirely new commit objects with new hashes across potentially the whole history-recovery isn't a simple pointer move, it requires
             the pre-rewrite repository state to exist somewhere ( a backup or another clone)
 
+        Q16- Explain exactly what happens at the object level when you run 'git commit-amend'. 
+             what's created?
+             What's orphaned , and what still references the old commit?
+
+             A brand-new commit object is created with the amended tree/message/parent, and the branch ref is updated to point it. The original commit 
+             oblect isn't deleted. It becoes unreachable from any ref except the reflog, which still records it, so it's recoverable until garbage-collected.
+             Nothing else in the repository automatically updates ro reference the new commit, anyone who already had the old commit locally now has a diverged history.
 
