@@ -224,10 +224,21 @@
              (e.g AWSs GitHub OICD provider0 issued per-run instead of long-lived static secrets, minimizing blast radius even if something des leak.
 
 
+         Q30- Your org has 200 repos each duplicating similar CI logic. How would you centralize this using reusable workflows or composite actions, and 
+             what are the trade-offs?
 
+             Reusable workflows 9called via 'workflow_call'0 centralize entire job sequences and are best for standardizing whole pipelines, while composite
+             actions bundle a handful of steps for reuse within a job- both live in a central other workflows reference by a tag or SHA. the trade-off is 
+             a single point of failure/change: a bug in the shared workflow can break CI across all 200 repos simultaneously, so it needs its own careful 
+             versioning and testing discipline before wide rollout.
 
+         Q31- what's the difference between GitHub Environment and repo-level secrets for controlling deployment access, and why would a mature org
+             need both?
 
-
+             Repo-level secrets are available to any workflow in the repo with no extra gating. GitHub environments let you scope secrets to a specific 
+             deployment target (like 'prod') and add protection rules -required reviewers , wait timers, branch restrictions-so even a workflow that 
+             could technically deploy can't actually use prod secrets without passing that gate. A mature org uses env-scoped secretes for anything
+             sensitive and reserves repo-level secrets for genuinely non-sensitive, universally-needed values.
 
 
 
