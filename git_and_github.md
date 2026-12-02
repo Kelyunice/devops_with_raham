@@ -1,4 +1,6 @@
 
+                         PRODUCTION INCIDENTS AND EMERGENCY RECOVERY
+           
        Q1- A teammate force-pushed over main, wiping out the last 6 hours of merged commits from three other engineers. Walk me through your recovery process ,
            and what has to be true for this to fully work?
 
@@ -57,6 +59,9 @@
            If the the CI?CD pipeline records the deployed commit SHA in deployment logs or an artifact registry, that's the ground truth-cross-reference the
            deploy timestamp against those logs rather than trying to infer it from Git history alone. This is also the argument for tagging or annotating every
            prod deploy automatically in the pipeline, precisely so this reconstruction doesn't require guesswork.
+  ====================================================================================================
+                      BRANCHING STRATEGY AND TEAM-SCALE TRADE-OFFS
+
 
        Q8- You're joining a 60 engineer org still using long-lived Git Flow branches, causing painful merge weeks before each release. How would you make 
            the case for moving to trunk-based development, and what would you need in place first?
@@ -66,7 +71,7 @@
           deploy from release, and enough automated test coverage that merging directly to main daily doesn't itself become risky. Migrating branching 
           strategy without those prerequisites just moves the pain elsewhere.
 
-       Q9- Your org has 100 of microservices repos. Would you ever justify a monorepo migration, and what would actually change operationally, not just 
+       Q9- Your org has 100 microservices repos. Would you ever justify a monorepo migration, and what would actually change operationally, not just 
            structurally?
 
            It's justified when cross-service atomic changes (like a shared API contract update touching a dozen services) are frequent and painful to coordinate
@@ -94,8 +99,11 @@
              Trunk-based dev with every merge to main auto deploying to staging, combines with cutting a release branch and annotated version tag at
              each quaterly release point for the enterprise-gated build-patches to that specific release get cherry-picked onto the release branch 
              rather than requiring a full re-lease from trunk.
-
-        Q13- How would you safely chnage every commit's author email in history (e.g after a company email migration) without breaking GPG-signed 
+   ==============================================================================================================
+                  HISTORY REWRITING AT SCALE
+                  
+   
+        Q13- How would you safely change every commit's author email in history (e.g after a company email migration) without breaking GPG-signed 
             commits that already exist?
 
             Rewriting a signed commit invalidates it's signature, since the signature covers the commit's content including author info-there's no way 
@@ -117,6 +125,9 @@
             are trivailly recoverable via reflog by anyone with the right hash. Git filter-repo actually rewrites the content of every affected commit, 
             generating entirely new commit objects with new hashes across potentially the whole history-recovery isn't a simple pointer move, it requires
             the pre-rewrite repository state to exist somewhere ( a backup or another clone)
+       ==============================================================================================================
+                         GIT INTERNALS UNDER PRESSURE
+       
 
         Q16- Explain exactly what happens at the object level when you run 'git commit-amend'. 
              what's created?
@@ -136,6 +147,10 @@
 
              A mirror clone copies every ref exactly as-is, including all remote-tracking branches as regular branches, and without setting up a working directory.                      Essentially a byte-for-byte replica suitable for full backups or migrating a repository to a new host. A normal clone sets up a single local branch 
              tracking the default remote branch and a working directory for actual development, which is a very different, much smaller subset of the original refs.
+         ==============================================================================================
+                       MERGE AND REBASE CONFLICTS EDGE CASES
+
+                 
 
         Q19- You get a merge conflict where the file shows as conflicted, but there are no conflict markers visible when you open it. What's likely going on?
 
@@ -171,7 +186,9 @@
              Git compares each side's version against the common ancestor (merge base) line by line. If only one side changed a given region relative to
              the ancestor, it auto-applies that side's change. If both sides changed the same region differently, that's flagged as a conflict. This is
              why unrelated changes to different parts of the same file almost always merge cleanly, while overlapping edits don't.
+   ===============================================================================================
 
+                  MONOREPO AND LARGE-SCALE REPO MANAGEMNT
 
         Q23- Explain the trade-off between a monorepo with strict CODEOWNERS-based access control versus fully separate repos with real permission boundaries.
 
@@ -201,6 +218,17 @@
              no-secrets permissions by default for fork PRs. Gate the actual deploy job behind a GitHub Env requiring manual approval, and/or split 
              the workflow so build/test runs on 'pull_request' while deploy only triggers on 'push' to main after merge, ensuring forked PR code never 
              has a path to production credentials.
+       ==========================================================================================
+
+            CI/CD and HITHUB ACTIONS AT SCALE
+
+            Q - your Github Actions workflow needs to deploy to prod but must never run for external contributors' forked-repo pull requests,
+               for security reasons. How do you architect that safely? Engineering Manager (8+ yrs)
+
+               Use the standard 'pull_request' trigger (not 'pull_request-target') for anything running untrusted forked code, since it runs with 
+               read-only, no-secrets permission by default for forked PRs. Gate the actual deploy job behind a GitHub Environment requiring manual
+               approval, and/or split the workflow so build/test runs on 'pull_request' while deploy only triggers on "push' to main after merge 
+               ensuring forked PR code never has a path to production credentials
        
          Q27- Explain the actual security risk of the 'pull_request_target' trigger in GitHub Actions, and when it's still the right tool despite that risk.
 
@@ -284,6 +312,9 @@
              and separately ensure the workflow itself validate the tag was created from an expected, protected branch commit rather than blindly
              trusting any pushed tag matching the pattern, since if runners have broken permissions ,a compromised one could otherwise mint an 
              arbitrary release tag.
+       ===============================================================================================
+
+                            SECURITY AND COMPLIANCE
 
          Q37- Your company needs SOC 2 compliance requiring all prod deployments to be traceable to an approved reviewed commit. How would you
              enforce this at the GitHub/Git level, not just as a policy document?
