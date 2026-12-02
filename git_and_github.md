@@ -103,7 +103,11 @@
             post-rewrite, document why, and ensure the mapping (via mailmap file, which doesn't rewrite history at all) is used instead wherever signature 
             preservation actually matters.
 
+        Q14- What's the actual mechanism by which BFG REPO-cleaner is faster than 'git filter-branch' for large history rewrites?
 
+            BFG works directly on packed Git objects in a single pass targeting specific patterns(file names, sizes, or text blobs) without checking out 
+            and rewriting the tree commit-by-commit through a shell process like filter-branch does. This targeted, low-level approach avoids filter-branch's
+            per-commit overhead, often making it an order of magnitude faster for blob-removal-style cleanups specifically>
 
 
 
