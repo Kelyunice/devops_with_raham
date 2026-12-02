@@ -240,7 +240,44 @@
              could technically deploy can't actually use prod secrets without passing that gate. A mature org uses env-scoped secretes for anything
              sensitive and reserves repo-level secrets for genuinely non-sensitive, universally-needed values.
 
+         Q32- How would you set up required approvals such that prod deploys need sign-off from someone other than the PR author, enforced at the 
+             platform level, not just by convention?
 
+             Enable 'Require review from code Owner' combined with GitHub's setting to dismiss stale approvals and disallow the Pr author's won 
+             approval from counting, and pair this with a required env reviewer on the deploy job itself so even if code review is somehow bypassed,
+             the deploy step has its own independent required-approval gate that can't be self-approved
+
+                      PR approval gate: Checks the code before merging. ( under setting==>>branches==>> classic branch protection)
+                      Deployment approval gate: Checks before deploying to production. (setting ==>> env==>> new env==>> name of env==>>configure)
+                         
+                          include this stage in the workflow
+         Q33- Explain a realistic scenario where GitHub Actions' caching mechanism can cause a subtly broken build to pass CI repeatedly.
+
+             If a dependency lockfile changes in a way that should invalidate the cache but the cache key doesn't account for that specific 
+             change( e.g keyed only on a coarse hash that missed a transitive dependency update), CI can keep restoring a stale cached dependency
+             tree that happens to still build and pass tests- while the actual fresh-install build would have failed , masking a real breakage 
+             until someone does a cach-free build, often in Prod.
+
+         Q34- How would you implement a merge queue for a high-traffic monorepo so PRs don't get merged against a stale main that later fails
+             CI due to another PRs changes?
+
+             GitHub's native merge queue re-tests each PR against the latest main (including other queued PRs ahead of it) before actually merging,
+             serializing merges so main never receives a change that wasn't validated against its true, current state- solving the classic 
+             problem where two independently-passing PRs break the build only when combined.
+
+
+
+
+
+
+
+
+
+
+
+
+
+             
 
 
 
