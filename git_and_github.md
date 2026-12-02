@@ -324,6 +324,119 @@
            proof of authorship independent of repo access controls, which matters specifically for verifying release integrity even in scenarios 
            where access controls might have been bypassed or where the artifact is later distributed outside the repo's access boundary.
 
+       Q42- A GitHub Enterprise org wants to prevent any repository from ever being made public accidentally. How would you enforce this at 
+           the platform level rather than trusting individual repo setting?
+
+           GitHub Enterprise cloud/server offers org-level policies restricting repo visibility changes. You can disable the abilitity for members
+           to change a repo's visibility at all, or restrict repo creation to internal/private only, removing the accidental-public-flip risk 
+           entirely rather than relying on individual admins remembering not to do it.
+
+       Q43- How would you detect and prevent a dependency confusion attack targeting your organization's private package names, from a Git/CI 
+           perspective?
+
+           Ensure your package manager configuration explicitly scopes private package names to your internal registry (rather than falling 
+           back to the public registry if not found), and add a CI check that fails if any resolved dependency's source doesn't match the expected 
+           internal registry for packages under your organization's namespace, since dependency confusion relies on the public registry silently 
+           winning when there's ambiguity.
+
+       Q44- Your company is being acquired and needs to demonstrate clean IP provenance for its codebase. What Git-level evidence would actually 
+           support that claim?
+
+            Full, unaltered commit history showing authorship tied to employees (not external, unlicensed contributions), consistent authorial 
+            email domains matching employment records, and the absence of any large-scale unexplained history rewrites. Auditors would specifically 
+            look for gaps or force-pushed history rewrites that could indicate an attempt to odscure the true origin of code, which is part of why
+            disabling destructive force-pushes on main is also a due-diligence-friendly practice.
+================================================================================================================
+
+                         PERFORMANCE AND ARCHITECTURE JUDGEMENT
+            
+       Q45- A team's 'git status' takes 10+ seconds on a large repo. What are the most likely causes, and how would you actually diagnose which 
+           one it is instead of guessing? (6-8 yrs)
+
+           Common causes are a very large number of tracked files (status has to stat every one), a slow or network-mounte4d filesystem, or 
+           antivirus/indexing software intercepting filesystem calls. Diagnose with 'GIT_TRACE_PERFORMANCE=1 git status' to see where time is actually
+           spent, and comapre against same repo on local SSD versus the suspect environment to isolate filsystem/hardware cause from repo-structure causes.
+
+       Q46- What's your view on rebase-by-default versus merge-by-default as an org-wide policy, and what team characteristics would push you 
+           towards each? (5-7 yrs)
+
+           Rebase-by-default suits smaller, discipline teams prioritizing a clean, linear, easily-bisectable history and comfortable with the 
+           coordination cost of force-pushes. Merge-by-default suits larger or more distributed teams where safety (no history rewriting, no coordination
+           needed around force-push) matters more than log cleanliness. there's no universally correct answer, its a genuine trade-off tied to team size 
+           discipline
+           
+       Q47- A junior engineer asks why the team doesn't just delete old branches to 'clean up' the repo. What do you tell them about the actual
+           cost/benefit here? (7-9 yrs)
+
+           Deleting a merged branch's ref is safe and low-risk since its commits remain reachable through main's history. This is reasonable, routine
+           cleanup. But deleting unmerged or historically significant branches (like old release branches still referenced for support) risks losing
+           traceability to work that might be needed later, so the real distinction to teach is 'merged and no longer referenced ' versus 'anything
+           just because it's old'
+           
+       Q48- Explain a case where enforcing 'always rebase, never merge' as a blanket team policy actively caused a production incident? (7-9 yrs)
+
+           A realistic case: an engineer rebase a long-running feature branch that several teammates had already branched off of, force-pushing the 
+           rewritten history,a teammate's subsequent merge of their own branch -built on the now-invalid old commits silently reintroduces already-fixed 
+           bugs because Git treats the old and new versions of the same logical commits as unrelated changes, and this duplicated, unreviewed reintroduction
+           ships to production undetected.
+           
+       Q49- What's the real difference in code review quality between reviewing a single squashed commit versus reviewing a PR's full, unsquashed 
+           commit sequence? (4-6 yrs) Backend
+
+            A well-organized unsquashed sequence lets a reviewer follow the author's actual reasoning step by step and review each logical change in 
+            isolation, often catching issues a single giant diff would bury. A single squashed view is easier to review quickly for small PR's but for 
+            large ones can overwhelm the reviewer with an undifferentiated wall of changes, making it easier for a issue to slip through unnoticed
+            
+       Q50- How would you decide between Git submodules and a package-manager-based dependency (like npm or Maven package) for sharing internal code 
+           between two repos? Senior Devops Engineer (6-8 yrs) 
+
+           Submodules make sense when sonsumers need to work with the shared code's exact source at a specific commit, potentially modifying it in 
+           lockstep (like a tightly coupled internal library still under active co-development) . A published package is preferable once the shared 
+           code has a stable , versioned interface . It decouples consumer and provider release cycles and avoids submodules well-known workflow 
+           friction for most day-to-day usage
+           
+       Q51- A CI pipeline's build time scales linearly with repository history depth even though it only needs the current code. What's the fix, and 
+          what would you check first? Staff Engineer (8-10 yrs)
+
+          Check whether CI is doing a full clone by default instead of a shallow clone ==>> 'git clone --depth 1' 
+                                                                         fetches only the latest commit's tree, which should make build time 
+          independent of history length. If it's already shallow and still scalling with history somehow, the actual bottleneck is likely elswhere 
+          (large file checkout time, dependency installation) and history depth is a red herring worth ruling out with 'GIT_TRACE_PERFORMANCE'
+
+       Q52- How would you architect Git repository ownership and CI resource allocation for an org where one team's repo regularly consumes 
+          disproportionate shared CI runner capacity?  Engineering Manager (8 + yrs)
+
+          Introduce per-term or per-repo CI concurrency limits and dedicted runner pools so one team's build volume can't starve, and separetlely 
+          investigate whether that team's excessive usage stems from an inefficient pipeline (redundant full rebuilds, missing caching) that's worth 
+          fixing at the source rather than just provisioning more shared capacity around the symptom.
+         
+       Q53- What's your framework for deciding whether a slow, painful Git workflow problem should be fixed by changing team process, or by investing 
+          in better tooling? site reliabi;ity Engineer lead (5-7 yrs)
+
+          If the pain stems from a small number of engineers not following an achievable , well-understood best practice (like committing generated
+          files),process/education fixes it cheaply. If the pain is structural the workflow that would 'fix' it requires discipline that doesn't 
+          scale with team size, or the tooling itself lacks a feature the teams fundamentally needs ( like fine-grained path-based CI at monorepo scale)
+          That's a signal to invest in tolling rather than repeatedly re-training people against friction the tools should be removing.
+
+       Q53-  A newly onboarded senior engineer proposes replacing your team's Git hosting with a self-hosted solution purely for control, despite
+          GitHub Enterprise already meeting your compliance needs. How do you evaluate this proposal? Platform Engineering lead (7-9 yrs)
+
+           weigh the concrete, named gap self-hosting would actually close. If GitHub Enterprise already satisfies compliance, uptime, and audit requirements, 
+           'more control' alone isn't a sufficient justification against the real operational cost of running and securing your own Git infrastructure, 
+           including patching, backups, and availability that a managed platform already handles. This is a case for pushing back and asking the proposer
+           to articulate a specific unmet requirement, not a default 'no' , since there are legitimate reasons (data residency, extreme compliance regimes) 
+           where self-hosting is genuinely correct.
+       
+       Q54- Two of your senior engineers strongly disagree on rebase-vs-merge policy and it's stalling team decision. As the tech Lead, how do you
+           actually resolve this? Principal Engineer (10+ yrs) 
+
+           Reframe the debate around the team's actual constrainst history readability needs, force-push coordination overhead, team size and distribution
+           rather personal preference, since both approaches are legitimate depending on context. Make a time-boxed decsion, document the reasoning so it
+           isn't relitigated every sprint, and treat it as reversible: commit to revisiting it after a set period if it's genuinely causing measurable pain,
+           rather than letting the disagreement block the team indefinitely.
+       
+       
+
 
 
 
