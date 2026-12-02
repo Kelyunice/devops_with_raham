@@ -126,3 +126,18 @@
              oblect isn't deleted. It becoes unreachable from any ref except the reflog, which still records it, so it's recoverable until garbage-collected.
              Nothing else in the repository automatically updates ro reference the new commit, anyone who already had the old commit locally now has a diverged history.
 
+         Q17- Under what circumstances can a Git repo have data corruption, and how would 'git fsck' help you diagnose it?
+
+             Corruption can occur from disk failures, interrupted writes during a crash mid-operation, filesystem bugs, or manual tampering with objects in .git. 
+             Git fsck walks the object graph checking hash integrity and dangling/missing references, surfacing broken links or objec
+
+
+
+
+
+
+
+
+
+
+
