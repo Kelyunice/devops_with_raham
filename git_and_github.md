@@ -265,8 +265,64 @@
              serializing merges so main never receives a change that wasn't validated against its true, current state- solving the classic 
              problem where two independently-passing PRs break the build only when combined.
 
+         Q35- A workflow needs to run only when a PR is opened against main and modifies files under 'infra/', but should still run on manual 
+             dispatch regardless of changed files. How do you configure both triggers correctly?
 
+             Define 2 separate 'on' triggers: '
+                                pull_request' with 
+                                'branches:[main]' and 
 
+                                'paths: ["infra/**']' for the automatic case
+
+             plus "workflow_dispatch' with no path filter for manual runs, since path filters only apply to the trigger type they're attached to, 
+             workflow_dispatch always runs regardless of what changed
+
+         Q36- How would you prevent a compromised GitHub Actions runner from being able to push a tag that triggers a production release workflow, 
+             if tag-push is your trigger?
+
+             Restrict who/what can create tags matching your release pattern via a ruleset or protected tag pattern requiring specific permissions, 
+             and separately ensure the workflow itself validate the tag was created from an expected, protected branch commit rather than blindly
+             trusting any pushed tag matching the pattern, since if runners have broken permissions ,a compromised one could otherwise mint an 
+             arbitrary release tag.
+
+         Q37- Your company needs SOC 2 compliance requiring all prod deployments to be traceable to an approved reviewed commit. How would you
+             enforce this at the GitHub/Git level, not just as a policy document?
+
+             Enforce required PR reviews and require status checks via branch protection so no commit reaches the deployment branch without
+             approval and passing CI, disable direct pushes entirely (including for admins, if the compliance bar demands it) , and ensure the
+             deployment pipeline only ever deploys from that protected branch/tag with deployment logs recording the exact commit SHA deployed, 
+             giving a verifiable , non-bypassable audit trial.
+
+         Q38- Explain the actual difference in trust guarantees between a GPG-signed commit and GitHub's 'Verified' badge. Can the badge be 
+             misleading?
+
+             A GPG signature cryptographically proves the commit was created by whoever holds the corresponding private key, verifiable independent
+             of GitHub. The 'verified' badge is GitHub's own indicator that it successfully checked the signature against a key associated with 
+             that account, but it can be misleading if the key itself was compromised, or in some historical edge cased involving unverified email
+             associations, so it's an indicator of successful verifiaction, not an absolute guarantee of authorial intent.
+
+         Q39- How would you detect if a malicious insider rewrote history to remove evidence of a specific change, on a repo where force-push 
+            is technically still allowed for admins?
+
+            This is exactly why production/audit-critical branch should disable force-push entirely, including for admins, via branch protection, 
+            but if that wasn't in place, detection relies on external evidence outside the rewritable Git history itself: CI/CD deployment logs 
+            recording commit SHAs at deploy time, GitHub's audit log tracking force-push events, or independent backups/mirrors of the repository
+            taken before the rewrite
+
+        Q40- What's your approach to auditing who had write access to a repo at the exact time a specific security incident occurred, months
+           after the fact?
+
+           GitHub's organization audit log records permission changes (team/collaborator additions and removals) with timestamps, so you'd 
+           reconstruct the access list at the incident time by replaying those events rather than relying on current-state permissions, which
+           reflect today, not the past. For orgs on GitHub Enterprise, audit log streaming to an external SEIM extends retention beyond GitHub's 
+           own default window, which matters for investigations months later.
+
+       Q41- How do signed commits and signed tags actually protect a software supply chain differently from just having a private repo?
+
+           A private repo only controls whocan view/access the source. It says nothing about whether a specific commit or release artifact 
+           genuinely came from an authorized contributor versus someone with compromised write access. Sined commits/tags provide cryptographic 
+           proof of authorship independent of repo access controls, which matters specifically for verifying release integrity even in scenarios 
+           where access controls might have been bypassed or where the artifact is later distributed outside the repo's access boundary.
 
 
 
