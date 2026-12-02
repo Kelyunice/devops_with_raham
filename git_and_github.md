@@ -194,6 +194,45 @@
              maintains a manually- or tool-generated map of which paths' changes should trigger which downstream test suites, so 'affected tests' are 
              computed per-PR rather than statically defined per folder.
 
+         Q26- Your GitHub Actions workflow needs to deploy to prod but must never run for external contributions'  forked-repo pull requests, for security
+             reasons. How do you architect that safely?
+
+             Use the standard 'pull_request' trigger (not 'pull_request') for anything running untrusted forked code, since it runs with read-only, 
+             no-secrets permissions by default for fork PRs. Gate the actual deploy job behind a GitHub Env requiring manual approval, and/or split 
+             the workflow so build/test runs on 'pull_request' while deploy only triggers on 'push' to main after merge, ensuring forked PR code never 
+             has a path to production credentials.
+       
+         Q27- Explain the actual security risk of the 'pull_request_target' trigger in GitHub Actions, and when it's still the right tool despite that risk.
+
+             'Pull_request_target' runs in the context of the base repo with full access to its secrets, but can be configured to check out the fork's 
+             PR code. Meaning if you naively run that untrusted code with secrets available, a maliciuos fork PR canexfiltrate them. It's still the right 
+             tool for cases like adding a label or comment to PRs from forks ( using the base repo's token, without ever executing the fork's code) , as 
+             long as you never check and execute untrusted PR content within that trigger context.
+
+         Q28- A GitHub Actions workflow uses a third-party action pinned to a branch tag like '@v2' instead of a commit SHA. What's the real supply-chain
+             risk here?
+
+             A mutable tag like'@v2' can be silently updated by the action's maintainer (or an attacker who compromises their account) to point to different,
+             potentially malicious code, and your workflow would pull it in automatically on the next run with no review. Pinning to an immutable commit 
+             SHA guarantees the exact code that runs, regardless of what the tag later points to, which is the recommended supply-chain-safe practice.
+
+         Q29- How would you design a GitHub Actions setup to safely run integration tests requiring cloud credentials, without exposing those credentials 
+             to any workflow triggered by a fork?
+
+             Store the credentials as env-scoped secrets tied to a GitHub Env with required reviewers or restricted to specific branches, since en secrets
+             aren't available to workflows triggered from forks by default. Alternatively, use short-lived, scoped cloud credentials via OIDC federation 
+             (e.g AWSs GitHub OICD provider0 issued per-run instead of long-lived static secrets, minimizing blast radius even if something des leak.
+
+
+
+
+
+
+
+
+
+
+
 
 
 
