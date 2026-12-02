@@ -110,8 +110,12 @@
             per-commit overhead, often making it an order of magnitude faster for blob-removal-style cleanups specifically>
 
 
+        Q15- Explain why 'git reset --hard' on a shared branch is fundamentally different in blast radius from an equivalent 'git filter-repo' operation, 
+             even though both 'rewrite' something.
 
-
-
+            Git reset --hard just moves a branch pointer to a different existing commit. the commits it removes from the branch still exist as objects and 
+            are trivailly recoverable via reflog by anyone with the right hash. Git filter-repo actually rewrites the content of every affected commit, 
+            generating entirely new commit objects with new hashes across potentially the whole history-recovery isn't a simple pointer move, it requires
+            the pre-rewrite repository state to exist somewhere ( a backup or another clone)
 
 
