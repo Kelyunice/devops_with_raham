@@ -2441,6 +2441,10 @@ STEP-5: RUN PLAN & APPLY COMMANDS (terraform plan && terraform apply)
 				 - ROOT MODULES: THis is a main drectory where terraform commands are run. All terraform configurations belong to the root module.
 				 - Child Modules: These modules are called by other modules
 
+				 Source of modules
+				 - Local: means we are developing the module locally
+				 - Remote source: the module code will be somewhere on internet
+
 
 
 
