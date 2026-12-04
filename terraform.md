@@ -2397,13 +2397,49 @@ STEP-5: RUN PLAN & APPLY COMMANDS (terraform plan && terraform apply)
 
 				Always empty the workspace before deleting, and you cannot delete a current workspace while in the workspace you need to switch and delete.
 				We cannot also delete a default workspace
+               ===========================================================================================================
+                                      ENVIRONMENT VARIABLES 
+
+           When terraform is executing it starts by scanning .tf files first, then it will go the .tfvars to look for the varaibles
+		   If you don't have .tfvars files you need to pass the values through the consol
+
+                              LINUX and MAC
+
+			- export TF_VAR_region=ap-southeast-1
+			- export TF_VAR_instance_type="t3.micro"
+			- export TF_VAR_tagmap='{ Environment= "dev", Project= "demo"}'
+
+			                 WINDOWS
+
+			- $env:TF_VAR_instance_type= "t3.micro"
+			- $env:TF_VAR_instance_count = 1
+			- $env:TF_VAR_instance_name = "abcd"
+			- dir env: -> to show all env vars
+
+			Interview Question: As a dev engineer in production you pass variables from multiple locations. terraform from first chose which one from the list below
+			     - cli   (here first)
+				 - AUTO>TFVARS
+				 - TERRAFORM>TFVARS>JSON
+				 - TERRAFORM>TFVARS
+				 - env variables
+				 - variable.tf
+		=================================================================================================================
+
+		                      TERRAFORM MODULES
+
+				- Modules divides code into folder structure
+				- Modules are group of multiple resources that managed together
+				- This makes your code easier to read and reusable across your organization
+				- we can publish modules for others to use
+				- each module will be having separate plgins
+				- modules plugin will be store on .terraform/modules/
+				- while using modules version is not mandatory
 
 
+				 TYPES:
 
-
-
-
-				  
+				 - ROOT MODULES: THis is a main drectory where terraform commands are run. All terraform configurations belong to the root module.
+				 - Child Modules: These modules are called by other modules
 
 
 
