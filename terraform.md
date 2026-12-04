@@ -2462,6 +2462,16 @@ STEP-5: RUN PLAN & APPLY COMMANDS (terraform plan && terraform apply)
 
 			  - if you want tot reduce the length of your code you use this block.
 
+	    ============================================================================================
+
+		          HOW TO USE TERRAFORM THROUGH GITHUB ACTIONS
+
+		- How can you import all your s3 buckets into terraform.
+		            ==>> terraformer which is a cli tool developed by google
+		                 terraformer init
+						 terraformer import aws --resources=sg,ec2-instance, elb --regions=ap-southease-1
+		  we can also use opentofu but it doesn't have entprise support
+
 
 
 
