@@ -2423,7 +2423,7 @@ STEP-5: RUN PLAN & APPLY COMMANDS (terraform plan && terraform apply)
 				 - TERRAFORM>TFVARS
 				 - env variables
 				 - variable.tf
-		=================================================================================================================
+		==============================================================================================================
 
 		                      TERRAFORM MODULES
 
@@ -2456,8 +2456,11 @@ STEP-5: RUN PLAN & APPLY COMMANDS (terraform plan && terraform apply)
 				if you are creating a module and it has only main.tf , you need to include variable.tf file, if you want to print the output
 				 you need output.tf file as well
 			interview Question: if you are passing a value in parent and child module, parent module will overide child module
+			
 		===============================================================================================
+                          DYNAMIC BLOCK
 
+			  - if you want tot reduce the length of your code you use this block.
 
 
 
