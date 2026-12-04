@@ -2445,6 +2445,14 @@ STEP-5: RUN PLAN & APPLY COMMANDS (terraform plan && terraform apply)
 				 - Local: means we are developing the module locally
 				 - Remote source: the module code will be somewhere on internet
 
+				     FOR PUBLIC MODULES
+
+				- The module must be on GitHub and must be a public repo
+				- NAMING FORMAT: 'terraform'-'provider'-'name'-'teraform-aws-ec2'
+				- must have a description
+				- module structure will be main.tf, variable.tf, outputs.tf
+				- x.y.z tags for releases
+
 
 
 
