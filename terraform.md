@@ -2478,11 +2478,82 @@ STEP-5: RUN PLAN & APPLY COMMANDS (terraform plan && terraform apply)
                   INTERVIEW QUESTIONS
 
 	1- What is infrastructure as code, and how does Terraform implement it differently from tools like Ansible or cloudFormation?
+
+	     Infrastructure as Code means creating and managing IT infrastructure using code instead of setting everything up manually.
+         For example, instead of manually creating an EC2 instance through the AWS console, you write Terraform code to create it.
+                           Terraform is cloud-independent (supports AWS, Azure, Google Cloud, etc.).
+			               Ansible focuses mainly on configuration management and automation.
+			               CloudFormation is designed specifically for AWS.
+         Terraform is commonly used to create infrastructure, while Ansible is commonly used to configure what runs on that infrastructure.
+		 
 	2- Explain the terraform workflow: init, plan, Apply, and destroy?
-	3- What is the purpose of the Terraform state file? Why is remote state (e.g.., s3 + DynamoDB) recommended for teams?
+
+                 1. terraform init
+                        Initialises your Terraform project.
+                           - Downloads the required providers (such as AWS).
+                           - Prepares your working directory.
+                           - Sets up the backend if configured.
+                      Think of it as preparing Terraform before starting work.
+					  
+                2. terraform plan
+                       Shows you what Terraform intends to do.
+                            - Resources to be created.
+                            - Resources to be updated.
+                            - Resources to be destroyed.
+                     Think of it as reviewing the changes before making them.
+					 
+                3. terraform apply
+                          Executes the planned changes.
+
+                    For example, it creates your EC2 instance, VPC, or subnet in AWS.
+
+                4. terraform destroy
+                      Destroys the infrastructure managed by your Terraform configuration and state.
+
+                      For example, it can delete the EC2 instance, VPC, and subnet that Terraform created.
+
+    3- What is the purpose of the Terraform state file? Why is remote state (e.g.., s3 + DynamoDB) recommended for teams?
+              The Terraform state file (terraform.tfstate) keeps track of the infrastructure Terraform manages.
+
+                       It helps Terraform know:
+                            - Which resources it has created.
+                            - Their current details.
+                            - What needs to be changed or deleted.
+                      Simply put: It is Terraform's record of your infrastructure.
+					  
+			 Remote state stores the state file in a shared location instead of on one person's computer.
+
+                     For example:
+                           - S3: Stores the Terraform state file centrally.
+                           - DynamoDB: Provides state locking to prevent multiple people from modifying the state at the same time. (Note: DynamoDB-based locking is                                                    deprecated in newer Terraform versions.)
+                    Main benefits:
+                           - Team members can share the same state.
+                           - Reduces conflicts.
+                           - Prevents simultaneous state modifications.
+                           - Provides centralised storage.
+	
 	4- How does terraform handle state locking, and what problems does it prevent?
+
+                    State locking prevents multiple users or processes from modifying the same Terraform state file at the same time.
+
+                    Terraform locks the state before operations that can modify it and releases the lock when finished.
+
+                                   What problems does it prevent?
+                      - Two people applying changes simultaneously.
+                      - State file corruption.
+                      - Conflicting infrastructure updates.
+				   
 	5- What is the difference between a Terraform module and a resource?
-	6- How do you manage multiple environments (dev/stage/prod0 with terraform ==>> workspaces vs separate state files vs directory structure?
+
+              - Resource: Defines a single infrastructure component, such as an EC2 instance, VPC, or S3 bucket.
+              - Module: A collection of Terraform resources grouped together to perform a specific task.
+              Example:
+                 - A resource creates one EC2 instance.
+                 - A module can create an entire network setup, including a VPC, subnets, and route tables.
+				 
+              Remember: A resource creates an infrastructure component; a module groups resources for reuse.
+			
+	6- How do you manage multiple environments (dev/stage/prod with terraform ==>> workspaces vs separate state files vs directory structure?
 	7- What are Terraform providers, and how do you pin provider versions?
 	8- Explain the difference between count and for_each in Terraform?
 	10- What is a Terraform data source, and how does it differ from a resource block?
