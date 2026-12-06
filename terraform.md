@@ -437,7 +437,7 @@ terraform plan
 2. command to change the backend : terraform init -migrate-state
 3. why to lock state file: to prevent from corruption
 4. when state file will lock: when two people work on same state file parallely
-5. does local backend support state lcoking: no
+5. does local backend support state locking: no
 6. why use s3 : to lock state file automatically.
 
 
