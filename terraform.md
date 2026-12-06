@@ -2492,6 +2492,21 @@ STEP-5: RUN PLAN & APPLY COMMANDS (terraform plan && terraform apply)
 	14- How do you structure a large terraform codebase for a multi-team, multi-account organization?
 	15- What are the differences between terraform plan-out and just running terraform apply directly in a CI?CD pipeline?
 
+	==========================================================================================================================
+
+	         INFRASTRUCTURE AS CODE AND PLATFORM ENGINEERING
+
+	1- How do you define 'platform Engineering', and how does it differ from traditional DevOps?
+	2- What is an Internal Developer Platform (IDP) , and what problems does it solve for engineering teams?
+	3- How do you design IaC so that it is idempotent and state to re-run?
+	4- What practices do you follow to keep IaC modular, reusable, and DRY across teams?
+	5- How do you enforce IaC code quality - linting, static analysis (tfsec, checkov), and policy-as-code (OPA?sentinel)?
+	6- How would you design a self-service platform that lets developers provision infrastructure without direct cloud console access?
+	7- What is GitOps, and how does it relate to IaC platform engineering?
+	8- How do you manage versioning and backward compatibility of shared terraform modules?
+	9- Describe your approach to testing infrastructure code before it reaches production?
+	10- How do you balance developer autonomy with governance and security guardrails on a platform team?
+
 
 
 
