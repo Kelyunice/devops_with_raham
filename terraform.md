@@ -2197,8 +2197,10 @@ STEP-5: RUN PLAN & APPLY COMMANDS (terraform plan && terraform apply)
 
 																				you can define any custom role
 				   - if you have a drift( the current state has been modified and its different from actual state) to find the drift ==>> terraform plan
+				   
 				   - The concept of parallelisme is when terraform creates e.g 50 vm at the same instead of 10 , 10 each which is the default define.
 				                     command ==>> terraform apply -auto-approve-parallelism=50
+									 
 				   - Anytime you do (plan , apply or destroy) any command infos is stored on the state file which on your local. This is a limitation
 				      because if other people in the org want to use the state file they would not have access. It's necessary to have a centralized,                                  consistent, and secure storage mechanism for the state file. Amazon S3 is a popular choice for this , and when combines with Dynamo DB                           locking, it ensures safe, consistent operations. ( statefile locking is when 2 dev are trying to perform an operation on the statefile it                        will be locked to prevent concurrence). It will lock for the 2n dev until the first has completed before the second dev can proceed.
 					     Error Message: resource temporarily unavailable
@@ -2428,10 +2430,10 @@ STEP-5: RUN PLAN & APPLY COMMANDS (terraform plan && terraform apply)
 		                      TERRAFORM MODULES
 
 				- Modules divides code into folder structure
-				- Modules are group of multiple resources that managed together
+				- Modules are group of multiple resources that are managed together
 				- This makes your code easier to read and reusable across your organization
 				- we can publish modules for others to use
-				- each module will be having separate plgins
+				- each module will be having separate plugins
 				- modules plugin will be store on .terraform/modules/
 				- while using modules version is not mandatory
 
@@ -2460,7 +2462,7 @@ STEP-5: RUN PLAN & APPLY COMMANDS (terraform plan && terraform apply)
 		===============================================================================================
                           DYNAMIC BLOCK
 
-			  - if you want tot reduce the length of your code you use this block.
+			  - if you want to reduce the length of your code you use this block.
 
 	    ============================================================================================
 
@@ -2471,7 +2473,24 @@ STEP-5: RUN PLAN & APPLY COMMANDS (terraform plan && terraform apply)
 		                 terraformer init
 						 terraformer import aws --resources=sg,ec2-instance, elb --regions=ap-southease-1
 		  we can also use opentofu but it doesn't have entprise support
+  =========================================================================================================================
 
+                  INTERVIEW QUESTIONS
+
+	1- What is infrastructure as code, and how does Terraform implement it differently from tools like Ansible or cloudFormation?
+	2- Explain the terraform workflow: init, plan, Apply, and destroy?
+	3- What is the purpose of the Terraform state file? Why is remote state (e.g.., s3 + DynamoDB) recommended for teams?
+	4- How does terraform handle state locking, and what problems does it prevent?
+	5- What is the difference between a Terraform module and a resource?
+	6- How do you manage multiple environments (dev/stage/prod0 with terraform ==>> workspaces vs separate state files vs directory structure?
+	7- What are Terraform providers, and how do you pin provider versions?
+	8- Explain the difference between count and for_each in Terraform?
+	10- What is a Terraform data source, and how does it differ from a resource block?
+	11- How would you handle secrets (API keys, passwords) in terraform code safely?
+	12- What is drift , and how do you detect and reconcile it in terraform?
+	13- Explain terraform taint/terraform apply -replace and when you'd use it?
+	14- How do you structure a large terraform codebase for a multi-team, multi-account organization?
+	15- What are the differences between terraform plan-out and just running terraform apply directly in a CI?CD pipeline?
 
 
 
