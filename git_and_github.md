@@ -50,7 +50,8 @@
        Q6- A large PR was merged with 'squash and merge' , and now you discover it introduced a critical bug-but 50 commits have landed on top of its since,
              several depending on its API. How do you approach fixing this?
 
-          Since it's squashed into one commit, you cannot selectively unwind parts of it- you're choosing between a full revert (breaking the 50 dependent commits,                   requiring cascading fixes) or a forward-fix that patches the specific buy in place without touching the API surface others now rely on. In practice, 
+          Since it's squashed into one commit, you cannot selectively unwind parts of it- you're choosing between a full revert (breaking the 50 dependent commits,
+          requiring cascading fixes) or a forward-fix that patches the specific buy in place without touching the API surface others now rely on. In practice, 
           a targeted forward -fix is almost always safer at this point than reverting into a tangle of dependent commits.
 
        Q7- You're debugging a prod incident and need to know exactly what code was deployed at 3:14 AM last Tuesday, but tags are only cut at release time, 
