@@ -36,5 +36,10 @@
                     
     ====================================================================================================================================
                           DISASTER RECOVERY STRATEGIES
-        - we start by taking backup of the resource (EC2) every day. when an app crashes 
+        1- we start by taking backup of the resource (EC2) every day. when an app crashes 
+               we take the backup from the primary region, then we store it in either s3 or vault
                we go to AWS backups where we stored the backup==>> vaults (our default storage location) ==>> default==>> Restore backup
+               For backup and restore DR strategy we don't have 2 regions but only one.
+        2- Pilot light
+               Here we have 2 regions. we don't take the complete prod backup but only the important components. The primary region has 
+               100% of everything and the DR pilot light has a small portion of the app
