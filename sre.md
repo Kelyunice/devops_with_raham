@@ -10,3 +10,7 @@
     devOps eng==>> deploy the apps
 
     SRE ==>> proactively monitor apps and infra / reliability
+
+    MMTR (Mean Time To Recover) Average time taken to restore the application after a failure  ==>> How fast we recover
+
+    MTTF (mean Time To Failure)  Average time the application runs successfully before a failure occurs. How long it runs before failure
