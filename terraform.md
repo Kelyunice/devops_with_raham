@@ -196,11 +196,6 @@ used to give allignment and indentation for terraform files.
 rewrite configuration files to a canonical format and style.
 terraform fmt
 
-
-
-
-
-
 =======================================================================================================
 CLASS-2: 23-9-2025
 
@@ -1074,8 +1069,6 @@ resource "aws_security_group" "allow_tls" {
     Name = "terra sg"
   }
 }
-
-
 
 
 =================================================================================================================================
