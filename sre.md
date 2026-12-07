@@ -36,4 +36,5 @@
                     
     ====================================================================================================================================
                           DISASTER RECOVERY STRATEGIES
-                          
+        - we start by taking backup of the resource (EC2) every day. when an app crashes 
+               we go to AWS backups where we stored the backup==>> vaults (our default storage location) ==>> default==>> Restore backup
