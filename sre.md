@@ -42,4 +42,50 @@
                For backup and restore DR strategy we don't have 2 regions but only one.
         2- Pilot light
                Here we have 2 regions. we don't take the complete prod backup but only the important components. The primary region has 
-               100% of everything and the DR pilot light has a small portion of the app
+               100% of everything and the DR pilot light has a small portion of the app. The secondary region actually has only a snap 
+               shot of the infra
+
+               Keep essential infrastructure running at a minimal level and activate the remaining resources when needed.
+
+        3- Warm Standby: Here for example if we have EKS cluster with 13 nodes. 10 will be in primary region, and 3 in secondary region
+           also known as the warm standby region. During a disaster nodes will be scaled , and we promote the database then traffic is
+           sent to the seconadry region 
+
+           Advantage: Fast recovery, and Lower complexity than Active-Active
+
+           Disadvantage: Higher Cost, DR infrastructure region (warm standby)  Must stay running
+
+        4- Active -Active (Multi-region) here we have 2 regions running with same information( EKS and database). All actively 
+            serving traffic.
+             Advantage: very fast recovery, minimal downtime, and high availability
+             Disadvantage: Highest cost, highest complexity, Data consistency challenges and more operational complexity
+
+        ===========================================================================================================================
+
+                        ERROR BUDGET IN SRE 
+
+        It the allowed amount of downtime or failures within an SLO. giving teams the flexibility to make changes
+            (like a new feature) safely
+
+
+        for example an Amazon E-commerce App
+
+        SLO =99.99% (uptime target) ==>> they app should be avail 525,600 minutes/year * (1-99.99%) allowed downtime = 52.56 
+           minutes per year
+
+           If they used only 20 minutes (~~0.0038%) of downtime  ==>> they still have 32.56 minutes left to roll out new features,
+           updates, or experiments safely
+
+        Error budget is how we are using our SLO time for changes and innovation. How we maximize this time
+
+
+
+
+
+
+
+
+
+
+
+
