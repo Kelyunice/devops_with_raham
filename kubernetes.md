@@ -114,6 +114,14 @@
       INIT: When you need to download the code, library and dependencies. ones this is done the container dies down (e.g connecting the databases,
             libraries and dependencies
 
+      SIDECAR CONTAINER:here we have the main container which runs the app, since user are doing to accessing the app the logs generated in the 
+                        process are given to the sidecar container ( logging, monitoring, proxy and security)
+
+      interview Question: how do logs collected in one container find itself in another container?
+
+                        Because both containers are running inside the same pod so the share the same volume.
+      
+
 
 
 
