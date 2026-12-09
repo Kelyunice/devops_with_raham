@@ -100,7 +100,19 @@
                    - ReplicaSet = maintains replicas.
                    - Pod = runs containers.
 
+    =========================================================================================================================================
 
+                                           NOTES
+
+      we can deploy app using Ec2, lambda , container. In mordern world we use k8s pods which run on the back end
+
+      A pod is the smallest unit in k8s and are ephemeral (short living object). Usually a pod can have 1 or more containers. containers in a
+      pod share the same storage volume and network namespace .
+
+                                 MULTI CONTAINER
+
+      INIT: When you need to download the code, library and dependencies. ones this is done the container dies down (e.g connecting the databases,
+            libraries and dependencies
 
 
 
