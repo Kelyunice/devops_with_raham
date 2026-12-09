@@ -129,7 +129,7 @@
                                         JOBS
       - Job is like a pod which can perform activity in a k8s cluster. Jobs are mostly for one time activities .e.g 
       - cronjobs are used for jobs that run regularly on a daily basis. cronjobs create jobs, jobs create pods , and the pods perform the particular activity
-
+             kubectl get cronjobs.batch
 
 
 
