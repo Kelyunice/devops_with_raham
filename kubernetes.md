@@ -112,7 +112,7 @@
                                  MULTI CONTAINER
 
       INIT: When you need to download the code, library and dependencies. ones this is done the container dies down (e.g connecting the databases,
-            libraries and dependencies. Its a temporary container and runs sequentially to the main container
+            libraries and dependencies. Its a temporary container and runs sequentially to the main container. It used for setup and health checks
 
       SIDECAR CONTAINER:here we have the main container which runs the app, since user are doing to accessing the app the logs generated in the 
                         process are given to the sidecar container ( logging, monitoring, proxy and security). It has a continuous lifecycle to
@@ -124,8 +124,11 @@
 
       Interview Question 2: How do you check the logs when you are running 2 containers inside the same pod?
                          kubectl logs (deployment name) -c (container name)
+      ========================================================================================================================================
 
-      
+                                        JOBS
+      - Job is like a pod which can perform activity in a k8s cluster. Jobs are mostly for one time activities .e.g 
+      - cronjobs are used for jobs that run regularly on a daily basis. cronjobs create jobs, jobs create pods , and the pods perform the particular activity
 
 
 
