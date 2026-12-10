@@ -175,6 +175,9 @@
           - VPA observes Pod resources usage history
           - It recommends or updates CPU/Memory requests
           - Sometimes Pods are restarted to apply changes and its good for resource-heavy apps
+      =====================================================================================================================
+        To create a deployment imperatively
+               = kubectl create deployment kely --replicas 2 --image nginx --dry-run=client -o yaml
 
           
 
