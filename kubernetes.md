@@ -139,6 +139,15 @@
       - when we have hubernetes object it cannot monitor the metrics so we need metric server to collect metrics from pods/nodes
          (CPU, RAM,Disk, etc)
 
+      ==============================================================================================================================
+
+                               HPA and VPA
+
+        - HORIZONTAL POS AUTOSCALER:
+          It automatically increases or decreases pod counts based on CPU, memory, or custom metrics. For example we have an E-commerce app having website traffic increase during sales. HPA automatically scales pods from 2 - 10 . After traffic reduces HPA scales pods back to save cost. 
+
+        - HOW HPA WORKS
+
 
 
 
