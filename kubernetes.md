@@ -144,11 +144,35 @@
                                HPA and VPA
 
         - HORIZONTAL POS AUTOSCALER:
-          It automatically increases or decreases pod counts based on CPU, memory, or custom metrics. For example we have an E-commerce app having website traffic increase during sales. HPA automatically scales pods from 2 - 10 . After traffic reduces HPA scales pods back to save cost. 
+          It automatically increases or decreases pod counts based on CPU, memory, or custom metrics. For example we have an 
+          E-commerce app having website traffic increase during sales. HPA automatically scales pods from 2 - 10 . After traffic 
+          reduces HPA scales pods back to save cost. 
 
-        - HOW HPA WORKS
+        - WHY HPA IS USED
+          It handeles sudden traffic spikes
+          improve application availability
+          To reduce cloud cost during low traffic
+          To avoid manual scaling operations
+          To maintain stable application performance
 
+          HOW IT WORKS
+            - HPA monitors metrics from Metric server, it checks CPU/memory utilization and based on threshold it scales Pods automatically.
 
+                   VERTICAL POD AUTOSCALER
+
+          It automatically increases or decreases CPU and Memory resources inside pods.
+
+                    WHY VPA IS USED
+          - To optimize resource utilization automatically
+          - To avoid CPU and memory wastage
+          - To prevent application crashes due to insufficient memory
+          - To reduce manual resource tuning effort
+          - To improve application performance stability.
+
+                   HOW VPA WORKS
+          - VPA observes Pod resources usage history
+          - It recommends or updates CPU/Memory requests
+          - Sometimes Pods are restarted to apply changes
 
 
 
