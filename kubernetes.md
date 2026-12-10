@@ -158,6 +158,8 @@
           HOW IT WORKS
             - HPA monitors metrics from Metric server, it checks CPU/memory utilization and based on threshold it scales Pods automatically.
 
+            - No pod restart and is good for stateless apps
+
                    VERTICAL POD AUTOSCALER
 
           It automatically increases or decreases CPU and Memory resources inside pods.
@@ -172,7 +174,9 @@
                    HOW VPA WORKS
           - VPA observes Pod resources usage history
           - It recommends or updates CPU/Memory requests
-          - Sometimes Pods are restarted to apply changes
+          - Sometimes Pods are restarted to apply changes and its good for resource-heavy apps
+
+          
 
 
 
