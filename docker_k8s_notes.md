@@ -1105,7 +1105,7 @@ AWS = EKS = ELASTIC KUBERNETES SERVICE
 AZURE = AKS = AZURE KUBERENETS SERVICE
 GOOGLE = GKE = GOOGLE KUBERENETS ENGINE
 
-
+========================================================================================================================
 
 MINIKUBE:
 It is a tool used to setup single node cluster on K8's. 
