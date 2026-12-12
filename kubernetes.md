@@ -225,10 +225,27 @@
                                       ==>> TLS
                                       ==>> Docker
           ==>> create the manifest file by coping that of configmap ( cp cm-pod.yml secret-pod.yml)
+                 kubectl create -f secret-pod.yml
     =================================================================================================================
+                             NAMESPACES IN KUBERNETES
 
+       There are 4 types of namespaces in kubernetes
+       1- DEFAULT NAMESPACES:
+                  It is the default namespace in k8s
+       2- KUBE-NODE LEASE:
+                  
+       3- KUBE-PUBLIC
+       4- KUBE-SYSTEM:
+               It stores objects that are created by kubernetes
+               It is the most important
 
+    ================================================================================================================
 
+                               DAEMONSET
+
+       It used to create ONLY ONE POD on each worker node. If we create a new node, a pod will be automatically created.
+       If we delete an old node, a pd will be automatically removed. DaemonSets will not be removed at any case in real 
+       time.Kube-Proxy is deployed as a DaemonSet in all nodes.
 
 
 
