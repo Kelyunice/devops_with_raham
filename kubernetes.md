@@ -170,8 +170,12 @@
              - go back to aws and connect the vm
              - kubectl get po
              -  kubectl exec -it (kely-c5c6cbb59-6c2kg) -- /bin/bash
-             - apt update && apt install stress -y && apt stress -c 10
-             -  kubectl get po -w
+             - apt update && apt install stress -y && stress -cpu 10
+             -  kubectl get po -w to get plus pods ip addres
+
+            Interview Question: after increasing the pods due to high traffic how do you reduce the pods when loads is less?
+                               We use stabilising window to provide custom scale down.
+                                 here you can use the % base method or you define the value based also
           
     ========================================================================================================================================
           HOW IT WORKS
