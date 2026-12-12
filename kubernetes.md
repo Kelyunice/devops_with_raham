@@ -155,6 +155,25 @@
           To avoid manual scaling operations
           To maintain stable application performance
 
+          ========================================================================================================
+
+           - start by creating a deployment 
+                    =>> kubectl create deployment (name) --replicas (number) --image (which image) --dry-run=client -o yaml
+                    ==>> repeat command > deployment.yml
+                    =>> kubectl create -f deployment.yml
+           - create autoscaling manifest
+                    =>> kubectl autoscale deployment kely --cpu (if it reach what %) --min 2 --max 10 --dry-run=client -o yaml
+                    =>> repeat command > hpa.yml
+                    =>> kubectl create hpa.yml
+
+            to check if hpa works 
+             - go back to aws and connect the vm
+             - kubectl get po
+             -  kubectl exec -it (kely-c5c6cbb59-6c2kg) -- /bin/bash
+             - apt update && apt install stress -y && apt stress -c 10
+             -  kubectl get po -w
+          
+    ========================================================================================================================================
           HOW IT WORKS
             - HPA monitors metrics from Metric server, it checks CPU/memory utilization and based on threshold it scales Pods automatically.
 
