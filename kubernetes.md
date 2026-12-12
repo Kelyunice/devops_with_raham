@@ -273,7 +273,38 @@
                        pods are created sequentially
                        Each pod is attached to its own persistent volume
                        Each pod gets a fixed name like: mysql-o
+
+        they are used for databases : mySQL, PostgrSQL, MOongo DB,
+                          Distributed sytems : Kafka, Zookeeper
+                          
       stateless are those which stores data temporarily
+    ==================================================================================================================
+                              PV and PVC
+        In k8s we have 3 types of volumes 
+
+         1- EMPTYDIR:
+               here we have a pod and there exist a folder in the pod which stores the volume. If the pod get deleted 
+               the volume also deletes
+         2- HOSTPATH
+              Here the data is stored in a hostpath which is a node (/path/on/node) > if the pod is deleted , the data 
+              remains on the host which is the node. The data here is only available in a single node
+         3- Persistent volume and PVC:
+              If a user/pod request for a volume (PVC), the claim then creates the PV(storage). PV represents and actual
+              storage resource in the cluster. PVC is a request for a storage by a user or a pod.
+              
+               PVC are where user can select volumes from the group of minimal volumes as per requirements whereas PV is
+               a cluster wide group of volumes created by Admin.
+
+               if a user wants to use a volume , they need to create PVC
+
+               Once PVC is created, Kubernetes will bind PV based on request and properties.
+
+               To bound specific PVC to PV use Labels and selector.
+
+               Each PVC is bound to only one PV, even if we have additional storage,
+
+               If we create PVC and No PV is available , so PVC will be on pending state.
+        
 
 
 
