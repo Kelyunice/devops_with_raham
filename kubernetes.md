@@ -199,11 +199,20 @@
           - It recommends or updates CPU/Memory requests
           - Sometimes Pods are restarted to apply changes and its good for resource-heavy apps
       =====================================================================================================================
-        To create a deployment imperatively
-               = kubectl create deployment kely --replicas 2 --image nginx --dry-run=client -o yaml
+                           CONFIGMAPS AND SECRETS
+           This used when we want to pass like a name or password into a pod.
+           we create the configMap first then we inject it into the pod
+           The data must not be above 1NB. incase our data is more than 1 MB we use volumes
+           if we are using CLI to pass the values we use (fom Literal)
+              kubectl create cm kely --from-literal=password=kely02
 
+              or
+
+              kubectl create cm kely --from-file=password=kely02
+              
+              ( kubectl create cm kely1 --from-literal=user=unice --from-literal=password=test12 --dry-run=client -o yaml)
           
-
+    =================================================================================================================
 
 
 
