@@ -241,13 +241,53 @@
 
     ================================================================================================================
 
-                               DAEMONSET
+                               DAEMONSET   ==>> to delete all resources created at once kubectl delete -f .
 
+       The main purpose of using daemon set is for Logging and monitoring, and for agent installations
+        
        It used to create ONLY ONE POD on each worker node. If we create a new node, a pod will be automatically created.
        If we delete an old node, a pd will be automatically removed. DaemonSets will not be removed at any case in real 
-       time.Kube-Proxy is deployed as a DaemonSet in all nodes.
+       time.
+       
+       Kube-Proxy is deployed as a DaemonSet in all nodes.
+
+       Daemon Set uses NODEAFFINITY and DEFAULT SCHEDULER to place pods
+
+       we can exec into a pod and create a file from the terminal
+            kubectl exec -it (pod name)  -- touch (filename)
+
+            kubectl exec -it pod name -- ls
+
+      ================================================================
+
+      In real life for web tier we use proxy containers which will expose the app to the internet without exposing the real container
+                   for app tier we use deployment which will run in the backend
+                   for database we use staefulset
+
+      ===================================================================
+
+               STATEFUL SET
+
+      stateful set are pods which stores data permanently:
+                       here is s pod dies it comes back with the same name( same storage and identity)
+                       pods are created sequentially
+                       Each pod is attached to its own persistent volume
+                       Each pod gets a fixed name like: mysql-o
+      stateless are those which stores data temporarily
 
 
+
+
+
+
+
+
+
+
+
+      
+
+    
 
 
 
