@@ -336,7 +336,13 @@
            This is a traditional approach  PV AND PVC, In this approach PV and PVC storage is created and increased manually
 
            With storage classes: here we can have 1 single node with 3 pods . storage classes will automatically provision 
-           the storage to pods
+           the storage to pods.
+
+           By using SC , no need to maintain PV. It simplifies storage management and saves time.
+
+           interview Question: how do you increase the volume for pv in the backend?
+                              we can go and increase it manually on aws but its not a good idea because if we are having 
+                              dynamic scaling why use the static 
 
 
 
