@@ -279,7 +279,7 @@
                           
       stateless are those which stores data temporarily
     ==================================================================================================================
-                              PV and PVC
+                              PV and PVC (EBS)
         In k8s we have 3 types of volumes 
 
          1- EMPTYDIR:
@@ -304,10 +304,39 @@
                Each PVC is bound to only one PV, even if we have additional storage,
 
                If we create PVC and No PV is available , so PVC will be on pending state.
-        
+               
+        interview Question: if you have PVC and PV on the backend and both are not binding how do you troubleshoot them?
+                        check if the accessModes of both PVC and PV are matching
+
+                        Inorder to bind the volumes
+                                use manifest files from k8s to create both
+                                check both accessModes
+                                create a deployment
 
 
+                           KUBERNETES ACCESS MODES
 
+           1- RWO: here single node mount the volume as read-write at a time
+           2- ROX : here multiple nodes mount the volume as read-only simultaneously
+           3- RWX: Multiple nodes mount the volume as read-write simultaneously
+           4- RWOP; The volume to be mounted as read-write by a single pod
+
+           RECLAIM POLICY: This tell what happens to a PV once PVC is deleted
+            1- RETAIN: here if PVC is deleted , PV will be available but not reusable(cannot be used ) by any PVC
+                                               used for Prod environment
+
+            2- RECYCLE: here if PVC is deleted , PV will be available but DATA will be deleted ( the PV will lose 
+                                               it content or data or memory ) dev and local environments
+
+            3- once PVC is deleted , PV will be deleted automatically. Dev environments
+
+          ===================================================================================================================
+                              STORAGE CLASSES
+
+           This is a traditional approach  PV AND PVC, In this approach PV and PVC storage is created and increased manually
+
+           With storage classes: here we can have 1 single node with 3 pods . storage classes will automatically provision 
+           the storage to pods
 
 
 
