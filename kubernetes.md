@@ -211,7 +211,20 @@
               kubectl create cm kely --from-file=password=kely02
               
               ( kubectl create cm kely1 --from-literal=user=unice --from-literal=password=test12 --dry-run=client -o yaml)
-          
+
+          ===========================
+
+          secrets don't encrypt data
+          it encodes them in Base64
+
+          when a pod is created, the secret is injected
+
+          secrets are not encrypted , only encode so DO NOT PUSH TO GITHUB
+
+          - secrets can be created as ==>> generic
+                                      ==>> TLS
+                                      ==>> Docker
+          ==>> create the manifest file by coping that of configmap ( cp cm-pod.yml secret-pod.yml)
     =================================================================================================================
 
 
