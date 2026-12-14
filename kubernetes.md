@@ -382,6 +382,22 @@
                                  helm uninstall (release_name) .
                             ==>> To rollback helm rollback release_name (revision number)
 
+          Inorder to be able to control EKS cluster we need bastion/jumphost
+
+          =============================================================================================================
+
+                                GitOps WORKFLOW
+
+          1- source of Truth:
+                
+          2- Changes starts
+          3- Detect Changes
+          4- Auto sync
+          5- Self healing
+          6- Easy Rollback
+          7- Security and Auditing
+          8- Best use case
+
 
 
 
