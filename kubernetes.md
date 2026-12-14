@@ -407,7 +407,45 @@
 
                 GitOps is a deployment approach where Git acts as the source of truth and automatically keeps k8s 
                 clusters synchronized with the desired state stored in Git.
+        ===============================================================================================================
+                                  CREATE EKS using terraform ===>. to connect to eks cluster we need bastion/jumphost 
+                                                                   because nobody can connect directly
 
+                                  2- connect through ssh to the ecs instance
+                                  3- sudo -i
+                                  4- download 2 dependencies (check eks.sh in all-setupss repo)
+                                        kubectl
+                                        ekctl
+                                  5- install argoCD (use helm-tools.sh in all=setupss reo)
+                                     install metric-server
+                                     create a separate namespace
+                                     install argoCD chart in the namespace created
+                                  6-
+
+                  The jump host is helping you reach the private EKS endpoint. It is not itself the Kubernetes control plane.
+
+                  Jumphost is communicating through eks using kubeconfig ; for this project
+                  Argo CD uses Kubernetes' in-cluster authentication.
+                  When Argo CD is installed inside EKS, its application controller runs as a Kubernetes Pod with a ServiceAccount.
+                     ===========================================================================
+
+                     To connect to your EKS cluster, you generally need:
+                              - AWS CLI installed.
+                              - AWS credentials with permission to access the cluster.
+                              - kubectl installed.
+                              - Network connectivity to the EKS API endpoint.
+
+                    How does Argo CD communicate with EKS?
+                              - Argo CD is installed inside the same EKS cluster it manages.
+                              - Argo CD manages a different EKS cluster.
+                                       Argo CD is installed in EKS cluster A.
+                                       Your application runs in EKS cluster B.
+
+                                      Argo CD needs:
+                              1. Credentials and appropriate Kubernetes RBAC permissions for cluster B.
+                              2. Network connectivity to cluster B's API endpoint.
+                              3. The target cluster registered with Argo CD.
+                    
 
 
 
