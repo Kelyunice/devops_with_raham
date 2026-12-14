@@ -372,7 +372,11 @@
                 helm type
 
             2- templates/
-            3- 
+               all the manifest files are stored in this folder
+            3- values.yaml
+               where the variables are stored
+        =======================================================================================================
+           to deploy an app ==>> helm install (version name) .
                 
 
 
