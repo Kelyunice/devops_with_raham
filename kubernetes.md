@@ -420,13 +420,19 @@
                                      install metric-server
                                      create a separate namespace
                                      install argoCD chart in the namespace created
-                                  6-
+                                  
 
                   The jump host is helping you reach the private EKS endpoint. It is not itself the Kubernetes control plane.
 
-                  Jumphost is communicating through eks using kubeconfig ; for this project
+                  Jumphost is communicating through eks using kubeconfig ; for this project the kubconfig has the information 
+                                                                            to connect to eks cluster
                   Argo CD uses Kubernetes' in-cluster authentication.
                   When Argo CD is installed inside EKS, its application controller runs as a Kubernetes Pod with a ServiceAccount.
+
+
+                              6- if you want to update any property for any ogject in k8s , use patch
+                                 to change how we expose ardoCD server from clusterIP to Loadbalancer
+                              7-
                      ===========================================================================
 
                      To connect to your EKS cluster, you generally need:
