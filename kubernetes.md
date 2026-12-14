@@ -344,6 +344,37 @@
                               we can go and increase it manually on aws but its not a good idea because if we are having 
                               dynamic scaling why use the static 
 
+          ====================================================================================================================
+                                     HELM CHART
+
+            A helm chart is a collection of manifest files. It helps package, deploy, manage, and upgrade, and rollback with ease.
+                                  - deployment.yml
+                                  - service.yml
+                                  - configmap.yml
+                                  - secrets.yml
+                                  - quotas.yml
+                                  - role.yml
+                                  - rolebind.yml
+                                  - serviceaccount.yml
+                                  - ingress.yml
+                                  - statefulset.yml
+                                  - daemonset.yml
+                                  - pdb.yml
+                                  - vrd.yml
+
+        With the help of helm charts we can deploy the application, and we can install tools
+        It allows the same application to be deployed with different configurations.
+        Helm can easily upgrade applications without recreating everything.
+
+         Helm chart has 3 folder
+             1- chart.yml/
+                helm apiVersion
+                helm type
+
+            2- templates/
+            3- 
+                
+
 
 
 
