@@ -116,9 +116,24 @@
 
        Q10- A hotfix needs to go through 3 different currently-supported release branches, without triple-implementing it
 
-           Implemet the fix once on the oldest affected release branch (or a dedicated hotfix branch off it) , then use 'git cherry-pick' to aplly that same 
+           Implement the fix once on the oldest affected release branch (or a dedicated hotfix branch off it) , then use 'git cherry-pick' to aplly that same 
            commit onto the other release branches, resolving any branch-specific conflicts individually. This keeps the actual logic change authored once 
            while adapting only what differs per branch
+
+
+                   Git cherry-picking is mostly needed when you want to copy a specific commit from one branch to another without merging the entire branch.
+                       Common situations:
+               - Hotfixes: You fixed a bug on one branch and need the same fix on another branch.
+               - Selective changes: You want only one particular commit from a feature branch, not all its changes.
+               - Release branches: You want to apply a specific fix to an older production release.
+               - Avoid unnecessary changes: You don't want to merge unfinished work from another branch.
+                       Example:
+               - You are working on feature branch.
+               - You fix a security bug and commit it.
+               - Your main branch also needs that fix.
+               - Instead of merging the entire feature branch, you cherry-pick only that commit into main.
+                    Command: cherry-pick <commit-hash>
+           
 
        Q11- How do you handle a situation where 2 teams need different branch protection strictness on the same monorepo-one wants "requires 2", another 
              is fine with 1 reviewer?
