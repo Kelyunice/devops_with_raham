@@ -82,6 +82,30 @@
           deploy from release, and enough automated test coverage that merging directly to main daily doesn't itself become risky. Migrating branching 
           strategy without those prerequisites just moves the pain elsewhere.
 
+                    1.  Long-lived Git branches
+                            These are branches that stay separate from the main branch (main or master) for a long time, sometimes weeks or months.
+                               Example:
+                      - Developer A works on a development branch.
+                      - Developer B works on a feature branch.
+                      - They merge their branches into main later.
+                               Disadvantages:
+                      - Merge conflicts become more frequent.
+                      - Integration becomes difficult because branches move far away from the main branch.
+                      - Bugs can be discovered late.
+                      - Developers may duplicate work
+                
+                  2. Trunk-based development
+                          Developers work on small changes and frequently merge them into one main branch (the trunk).
+                          Example:
+                     - Developer A creates a small feature branch.
+                     - Developer B creates another small feature branch.
+                     - Both merge their changes into main quickly, often within a day.
+                          Advantages:
+                     - Fewer merge conflicts.
+                     - Faster integration.
+                     - Bugs are detected earlier.
+                     - Easier collaboration.
+
        Q9- Your org has 100 microservices repos. Would you ever justify a monorepo migration, and what would actually change operationally, not just 
            structurally?
 
