@@ -389,14 +389,24 @@
                                 GitOps WORKFLOW
 
           1- source of Truth:
-                
-          2- Changes starts
-          3- Detect Changes
-          4- Auto sync
-          5- Self healing
-          6- Easy Rollback
-          7- Security and Auditing
-          8- Best use case
+                All k8s configurations are stored and managed in Git
+          2- Changes starts:
+                Any app or infrastructure changes starts with a Git commit
+          3- Detect Changes:
+                Tools like Argo CD or Flux continuously watch the Git repo
+          4- Auto sync:
+                The k8s cluster is automatically updated to match the desired state in Git
+          5- Self healing:
+                If someone changes resources manually. GitOps restores them back to the Git-defined state.
+          6- Easy Rollback:
+                Reverting to a previous version is as simple as reverting a Git commit
+          7- Security and Auditing:
+                Every change is tracked through Git history with full visibility
+          8- Best use case:
+                Managing k8s applications consistently across dev, staging, and production env
+
+                GitOps is a deployment approach where Git acts as the source of truth and automatically keeps k8s 
+                clusters synchronized with the desired state stored in Git.
 
 
 
