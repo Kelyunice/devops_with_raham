@@ -54,13 +54,23 @@
           requiring cascading fixes) or a forward-fix that patches the specific buy in place without touching the API surface others now rely on. In practice, 
           a targeted forward -fix is almost always safer at this point than reverting into a tangle of dependent commits.
 
+
+              1. Loss of commit history: All individual commits from the feature branch are combined into one commit, so you lose the detailed history of changes.
+              2. Difficult debugging: It becomes harder to identify which individual commit introduced a bug because the original commits are no longer visible
+                  in the main branch history.
+              3. Less traceability: You cannot easily see who made each individual change within the squashed commit.
+              4. Difficult collaboration: If developers share the same feature branch, squash and merge can sometimes make future merging more complicated.
+          
+                       In simple terms, friend:
+                    Squash and merge gives you a cleaner Git history, but the disadvantage is that you lose the details of individual commits.
+
        Q7- You're debugging a prod incident and need to know exactly what code was deployed at 3:14 AM last Tuesday, but tags are only cut at release time, 
            not per-deploy. How do you reconstruct this?
 
-           If the the CI?CD pipeline records the deployed commit SHA in deployment logs or an artifact registry, that's the ground truth-cross-reference the
+           If the the CI/CD pipeline records the deployed commit SHA in deployment logs or an artifact registry, that's the ground truth-cross-reference the
            deploy timestamp against those logs rather than trying to infer it from Git history alone. This is also the argument for tagging or annotating every
            prod deploy automatically in the pipeline, precisely so this reconstruction doesn't require guesswork.
-  ====================================================================================================
+               ===============================================================================================================================
                       BRANCHING STRATEGY AND TEAM-SCALE TRADE-OFFS
 
 
