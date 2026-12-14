@@ -375,8 +375,31 @@
                all the manifest files are stored in this folder
             3- values.yaml
                where the variables are stored
-        =======================================================================================================
-           to deploy an app ==>> helm install (version name) .
+        ==============================================================================================================
+        
+           To deploy an app ==>> helm install (release_name) .
+                            ==>> kubectl get po
+                                 helm uninstall (release_name) .
+                            ==>> To rollback helm rollback release_name (revision number)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                 
                 
 
 
