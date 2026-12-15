@@ -2570,6 +2570,13 @@ STEP-5: RUN PLAN & APPLY COMMANDS (terraform plan && terraform apply)
 	8- How do you manage versioning and backward compatibility of shared terraform modules?
 	9- Describe your approach to testing infrastructure code before it reaches production?
 	10- How do you balance developer autonomy with governance and security guardrails on a platform team?
+	11- How to use implicit and explicit dependencies in Terraform?
+    12- Provisioners in Terraform — what are they and their types?
+    13- After terraform init, what files get generated?
+    14- Is the terraform plan command required or not?
+    15- Terraform lifecycle behavior — how does it work?
+    16- What is drift detection and how does it happen?
+    17- If there's a manual change in infra, how do we update the Terraform state if we don't have access to the state file or can't run terraform import?
 
 
 
