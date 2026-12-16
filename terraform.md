@@ -2583,6 +2583,9 @@ STEP-5: RUN PLAN & APPLY COMMANDS (terraform plan && terraform apply)
 				        output.tf = output configuration
 						eks.tf = main configuration we define in eks.tf
 						terraform.tfvars = define our variables
+						bastion.tf
+						bastion_bootsrao.sh.tpl
+						vpc.tf
 
 
 
