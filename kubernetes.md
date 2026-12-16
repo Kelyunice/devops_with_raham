@@ -512,8 +512,13 @@
                              
                          2- here we cordon all nodes in our cluster and drain them all at once.
                              here there will be down time
-                         3- we can decide to create new worker nodes with a higher version than our current version. 
+                         3- BLUE- GREEN
+                           we can decide to create new worker nodes with a higher version than our current version. 
                            we move our workloads and move in into the cluster
+
+                           in k8s max of nodes: 5000
+                                  max of pods in node 101
+                                  total max 150,000 pods 
 
                 Before doing upgrade we always take a backup through aws backup service (backup plans) ==>> create on-demand backup
 
