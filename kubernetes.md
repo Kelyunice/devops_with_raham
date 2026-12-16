@@ -457,6 +457,43 @@
                               1. Credentials and appropriate Kubernetes RBAC permissions for cluster B.
                               2. Network connectivity to cluster B's API endpoint.
                               3. The target cluster registered with Argo CD.
+
+          ==============================================================================================================
+                                 ARGOCD ARCHITECTURE
+
+            1- API Server
+                 application management and status reporting
+                 invoking of application operations (e.g. sync, rollback, user-defined actions)
+                 repository and cluster credential management (stored as K8s secrets)
+                 authentication and auth delegation to external identity providers
+                 RBAC enforcement
+                 listener/forwarder for Git webhook events
+            2- Repository Server (responsible to bring the code from git to arg
+                 The repository server is an internal service which maintains a local cache of the Git repository holding the application manifests
+            3- Application Controller
+                 The application controller is a Kubernetes controller which continuously monitors running applications and compares the current,
+                 live state against the desired target state (as specified in the repo). It detects OutOfSync application state and optionally 
+                 takes corrective action. It is responsible for invoking any user-defined hooks for lifecycle events (PreSync, Sync, PostSync)
+            4- sync Hooks.
+                  responsible for self healing, pruning, auto sync
+
+
+                     if we do kubectl get all -n argocd
+              1- argocd-server: to communicate to the UI
+              2- argocd-repo-server: to download the code
+              3- argocd-redis: To cache the code in the local
+              4- argocd-notifications-controller: if you deploy your application through argocd and want to send the notification through slack
+              5- argocd-dex-server: if the repo is private it helps in taking care of authentication
+              6- argocd-applicationset-controller: helps deploy the resources
+
+
+          Interview question: if you are deploying your app through argocd but argocd is not able to get the code from github actually, as a 
+          devops engineer how do you go troubleshoot this?
+
+          Answer: I go and check the repo-server. If the repo is working but authentication is failing we need to check the logs of dex-server
+
+          
+          
                     
 
 
