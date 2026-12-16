@@ -439,6 +439,11 @@
                                  go to your argocd web , click on diff ==>> inline diff and compact diff both enable them
                               8- if we want that each there is a modification it should sync automatically
                                   on web ==>>details ==>> enable auto sync
+
+                              9- How do you upgrade your cluster?
+                                 on aws , under cluser infos ==>> actions ==>. upgrade cluster
+                                 or
+                                 in terraform i modify terraform.tfvars and ==>> terraform apply -auto=approve
                      ===========================================================================
 
                      To connect to your EKS cluster, you generally need:
@@ -490,7 +495,27 @@
           Interview question: if you are deploying your app through argocd but argocd is not able to get the code from github actually, as a 
           devops engineer how do you go troubleshoot this?
 
-          Answer: I go and check the repo-server. If the repo is working but authentication is failing we need to check the logs of dex-server
+          Answer: I go and check the repo-server. If the repo is working but authentication is failing we need to check the logs of dex-server,
+                  if all good i check the events
+
+        ======================================================================================================================
+                                    K8s CLUSTER UPGRADE
+                  There are 3 strategies to upgrade a cluster?
+                         1- ROLLING UPDATE
+                             here if we have 4 nodes in our cluster. Once we start with the first worker node, the remaining 
+                             nodes are serving traffic to users. We cordon the node and make it schelable, then we drain the 
+                             node and move the pods to other nodes. when draining i ignore daemonsets
+                                         kubectl drain <node-name> --ignore-daemonsets
+                             Then we upgrade the version in the backend or replace it. ones done I uncordon the node
+                                        kubectl uncordon <node-name>
+                             ones done with that node, i move to the next node
+                             
+                         2- here we cordon all nodes in our cluster and drain them all at once.
+                             here there will be down time
+                         3- we can decide to create new worker nodes with a higher version than our current version. 
+                           we move our workloads and move in into the cluster
+
+                Before doing upgrade we always take a backup through aws backup service (backup plans) ==>> create on-demand backup
 
           
           
