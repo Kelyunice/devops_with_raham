@@ -420,6 +420,9 @@
                                      install metric-server
                                      create a separate namespace
                                      install argoCD chart in the namespace created
+                                     helm install argocd argo-cd/argo-cd -n argocd
+                                     kubectl get all -n argocd
+                                     kubectl patch svc argocd-server -n argocd -p '{"spec": {"type": "LoadBalancer"}}' kubectl get all -n argocd
                                   
 
                   The jump host is helping you reach the private EKS endpoint. It is not itself the Kubernetes control plane.
