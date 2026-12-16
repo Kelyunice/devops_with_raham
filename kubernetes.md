@@ -435,7 +435,10 @@
 
                               6- if you want to update any property for any ogject in k8s , use patch
                                  to change how we expose ardoCD server from clusterIP to Loadbalancer
-                              7-
+                              7- if there are 100 files and someone modifies 1 file , how do you know which one was modified?
+                                 go to your argocd web , click on diff ==>> inline diff and compact diff both enable them
+                              8- if we want that each there is a modification it should sync automatically
+                                  on web ==>>details ==>> enable auto sync
                      ===========================================================================
 
                      To connect to your EKS cluster, you generally need:
