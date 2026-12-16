@@ -547,6 +547,12 @@
                 create role
                 create rolebinding
 
+                interview Question: how can you give a user the permission to see only a specific cm( specific resource) 
+                especially when you so many resources?
+
+                      we make use of = resourceNames: [""]
+                                   
+
           
           
                     
