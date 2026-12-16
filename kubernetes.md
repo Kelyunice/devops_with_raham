@@ -528,6 +528,25 @@
                           this helps when someone modifies anything manually but the source code doesn't have the changes, argocd will automatically 
                           revert to what is stated in the code
 
+        ========================================================================================================================
+
+                                            SECURITY IN K8S
+          
+          when we send a request, It goes throught the API server, then the API server will authenticate ( verify who is making 
+          the request), it will authorize ( check what they are allowed to do) , then it will validate ( validate the request and 
+          its data) . The ETCD then stores the changes safely, and sends back success or error.
+                    
+                Authentication = who is making the request
+                Authorization = are you allowed to make such request , the validate
+
+          in order to Authenticate a user we 
+                - generate a key using openssl = openssl genra -out dev1.key 2048
+                - generate a client sign request = openssl req -new -key dev1.key -out dev1.csr -subj "/CN=dev1/O=group1"
+                - generate the cerificate = openssl x509 -req -in dev1.csr -CA ~/.minikube/ca.crt -CAkey ~/.minikube/ca.key -CAcreateserial -out dev1.crt -days 500
+
+                create role
+                create rolebinding
+
           
           
                     
