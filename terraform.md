@@ -2577,6 +2577,12 @@ STEP-5: RUN PLAN & APPLY COMMANDS (terraform plan && terraform apply)
     15- Terraform lifecycle behavior — how does it work?
     16- What is drift detection and how does it happen?
     17- If there's a manual change in infra, how do we update the Terraform state if we don't have access to the state file or can't run terraform import?
+	18- how do you create your cluster?
+	      using terraform (tell them the structur)
+		        we have provider.tf where we define our provider configuration
+				        output.tf = output configuration
+						eks.tf = main configuration we define in eks.tf
+						terraform.tfvars = define our variables
 
 
 
