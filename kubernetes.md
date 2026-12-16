@@ -521,6 +521,12 @@
                                   total max 150,000 pods 
 
                 Before doing upgrade we always take a backup through aws backup service (backup plans) ==>> create on-demand backup
+                ===================================================================================================================        
+                                           SELF HEALING IN ARGOCD
+                                           
+                          It is enabled by ==>> details ==>> enable self healing at the bottom.
+                          this helps when someone modifies anything manually but the source code doesn't have the changes, argocd will automatically 
+                          revert to what is stated in the code
 
           
           
