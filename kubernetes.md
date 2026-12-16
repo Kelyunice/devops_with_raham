@@ -550,7 +550,14 @@
                 interview Question: how can you give a user the permission to see only a specific cm( specific resource) 
                 especially when you so many resources?
 
-                      we make use of = resourceNames: [""]
+                      In the role file we make use of = resourceNames: [""]
+
+                Interview: How can i give permission to the user for all namespaces in the cluster?
+
+                       we use cluster role instead of role
+                          kubectl create clusterrole devclusterrole --resource=pods --verb=create, .. --dry-run=client -o yaml > devclusterrole.yaml
+
+                          and also bind it with devclusterrolebinding
                                    
 
           
