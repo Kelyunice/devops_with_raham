@@ -574,8 +574,56 @@
 
             service accounts are commonly tested inCKA and CKAD exams
 
+            if we are working with 
+                cloud: to access cloud resources
+                CI/CD pipeline: for automated deployments and intergrations
+                API access: To interact with third-part or internal APIs
+                server to server communication: for microservices and backend operations
+
+                kubectl create as jenkins -n prod --dry-run=client -o yaml
+
+                create the role and rolebinding.
+
+                To check the permission for a service account: we use "auth" command
+                       kubectl auth can-i list pods --as=sytem:serviceaccount:kube-sytem:jenkins -n prod
+      ==================================================================================================
+
+                                  SECURITY CONTEXT
+
+              This is to restrict access of a container.
+              Inside a cluster we use RBAC but inside a container we use security context
+
+              - security context helps to block ROOT USER permission
+              - It can block every linux command
+              - It can be applicable to both container level and pod level
+        ============================================================================================================
+
+                            SUPPLY CHAIN MANAGEMENT
           
-          
+          There are 3 kinds of images
+            1- Traditional Heavy: they are simple to troubleshoot and all OS utilities available. 
+               contains package managers , shell, and system libraries prune to vulnersbilities.
+            2- Multi-Stage Build: smaller download footprint, separates build tools from runtime.
+               The runtime is drastically smaller but still contains minimal utilities like sh and apk.
+            3- Distroless Runtime: absolute minimum size, optimized performance, faster pulls.
+               zero shell access(bash/sh removed) , preventing attackers from executing commands easilty
+
+            SECURE SOFTWARE SUPPLY CHAIN ON K8S
+             1- Artifacts -Build: here we use distroless image
+             2- Metadat -inspect: scan the image and generate an SBOM to identify vulnerable libraries-use Trivy or syft
+             3- Attestations -verify: Digitally sign the image and prove it came from your authorized CI/CD pipeline. 
+                use cosign & Tekton chains.
+            4- Policies - allow or block: k8s checks the image signature before allowing the application to run.
+              use kyverno or OPA
+
+          Interview question: how do you implement security in k8s.
+                               mention all 4 steps
+
+        ===================================================================================================================
+
+                                KUSTOMIZE
+
+              It is used to deploy and app in multiple environments
                     
 
 
