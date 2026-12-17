@@ -558,7 +558,21 @@
                           kubectl create clusterrole devclusterrole --resource=pods --verb=create, .. --dry-run=client -o yaml > devclusterrole.yaml
 
                           and also bind it with devclusterrolebinding
-                                   
+        ======================================================================================================================
+
+                                     SERVICE ACCOUNT
+
+            Here if we have maybe Jenkins wants to deploy the app to production namespace.
+
+            service accounts give pods a secure identity to access what they need.
+
+            Pods use service accounts to access cluster resources securely
+
+            Every namespace has a default service account
+
+            custom service accounts should be used for better security.
+
+            service accounts are commonly tested inCKA and CKAD exams
 
           
           
