@@ -664,9 +664,35 @@
 
             to check if it was applied 
                     kubectl exec -it frontend -- curl http://ip of backend pod
+          ===========================================================================================
+                     Example for network policy
 
+          How does a frontend pod inside a cluster communicate with a database like RDS on aws which is not inside the EKS cluster.
 
+          ANSWER; over the aws the vpc
+                               1. Your frontend application runs inside a Pod in EKS.
+                               2. Your RDS database runs separately as an AWS managed service.
+                               3. Both EKS worker nodes and RDS are connected to the same VPC (or connected VPCs).
+                               4. Your frontend pod sends database requests through the network to the RDS endpoint.
+                               5. RDS processes the request and returns the results.
 
+                 1. VPC COnnectivity
+                      EKS and RDS must have network connectivity, usually through the same VPC or VPC peering.
+                 2. Security groups
+                    - RDS security group: Allows inbound database traffic from the EKS worker node security group 
+                       or an appropriately configured pod security group.
+                    - EKS security group: Allows outbound traffic to RDS.
+                        For example, PostgreSQL uses port 5432, while MySQL uses port 3306.
+
+                3. Database credentials
+
+                      Your application needs:
+                  - RDS endpoint.
+                  - Database name.
+                  - Username.
+                  - Password.
+                  - Database port.
+              4.  create the database secret using a manifest file and also a frontend deployment sing the credentials in 3
 
 
 
