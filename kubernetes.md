@@ -643,8 +643,17 @@
            if we don't have nslookup command in our cluster WE NEED TO INSTALL IT . we can a container which already 
            has nslookup command
 
-        summary: coreDNS allow us to use nslookup to lookup if a particular pod can be able to communicate with a 
-                 particular service in the k8s cluster
+        summary: coreDNS(which is a backend service)  allow us to use nslookup to lookup if a particular pod can be
+                 able to communicate with a particular service in the k8s cluster
+
+                  NETWORK POLICY in K8S
+
+                  It is a firewall for pod communication
+
+            - it is used to control which pods can talk to each other
+            - It allows only approved connections
+            - It Protects sensitive applications
+            - By default pods can talk to all other pods
                            
       
                     
