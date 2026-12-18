@@ -656,7 +656,14 @@
             - By default pods can talk to all other pods
                            
       
-                    
+                Request Flow
+
+          Web application                ===>>               Backend pods          ====>>       database
+          
+            You start by blocking all ingress traffic using "default-deny' in networkPolicy
+
+            to check if it was applied 
+                    kubectl exec -it frontend -- curl http://ip of backend pod
 
 
 
