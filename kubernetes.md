@@ -723,8 +723,28 @@
                                to speed up the startup process.
                                once it is done k8s takes over
                              if start up probe fails k8s restarts the container
+      ===============================================================================================
+                          CRD ( custom resource Definition), ADMISSION CONTROLLER
 
+              Admission controller is a component in k8s which when you send a request its checks the request and if
+              there's anything lacking it will go ahead and create it
 
+              Check in k8s doc for admission controller
+
+              it checks authentication and authorization in 2 ways
+              1- validating: accept or rejects the request
+              2- Mutating : modifies the objects
+
+              to enable this we  
+                          vi /etc/kubernetes/manifests/kube-apiserver.yaml
+
+                          then add
+
+                          --enable-admission-plugins=NodeRestriction,NamespaceAutoProvison
+
+                          then wait for few minutes for api pod to recreate
+
+            admission controller creates the dependency of the missing object before you create it
 
 
 
