@@ -707,6 +707,23 @@
                - CNI works on every node to connect pods to the cluster
                - Proper CNI configuration is essential for application communication.
 
+          Interview Question: where can we configure CNI?
+                            - in kubeadm we configure it in /etc/cni/net.d/
+                            - check k8s docs ==>. addons ==>> copy the command to install the CNI
+      =================================================================================================
+                         PROBES IN KUBERNETES
+
+                          HTTPGet: checks a web endpoint such as /health (200 means success anything else not okay)
+                          TCP Socket: checks whether a port is accepting connections
+                          EXEC command: run  a command inside the container and checks the result
+
+              1- liveness Probe:
+              2- Readiness Probe:  If not ready the pod will be removed 
+              3- Startup Probe: it use for containers that take long to start (Java, spring Boot, or data based app) 
+                               to speed up the startup process.
+                               once it is done k8s takes over
+                             if start up probe fails k8s restarts the container
+
 
 
 
