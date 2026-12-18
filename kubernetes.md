@@ -724,7 +724,7 @@
                                once it is done k8s takes over
                              if start up probe fails k8s restarts the container
       ===============================================================================================
-                          CRD ( custom resource Definition), ADMISSION CONTROLLER
+                          CRD ( custom resource Definition), ADMISSION CONTROLLER (use kyervano in real life)
 
               Admission controller is a component in k8s which when you send a request its checks the request and if
               there's anything lacking it will go ahead and create it
@@ -745,6 +745,12 @@
                           then wait for few minutes for api pod to recreate
 
             admission controller creates the dependency of the missing object before you create it
+
+
+                               CRD
+            it helps you to create your own object inside the k8s cluster for your own specific use cases.
+            
+        
 
 
 
