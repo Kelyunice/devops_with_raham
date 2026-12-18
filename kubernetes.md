@@ -719,7 +719,7 @@
 
               1- liveness Probe:
               2- Readiness Probe:  If not ready the pod will be removed 
-              3- Startup Probe: it use for containers that take long to start (Java, spring Boot, or data based app) 
+              3- Startup Probe: it use for containers that take long to start (Java, spring Boot, or data based app) caching
                                to speed up the startup process.
                                once it is done k8s takes over
                              if start up probe fails k8s restarts the container
