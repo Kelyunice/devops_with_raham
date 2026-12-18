@@ -624,6 +624,29 @@
                                 KUSTOMIZE
 
               It is used to deploy and app in multiple environments
+
+      ======================================================================================================================
+                               DevSevOps
+
+             COREDNS IN K8s 
+          CoreDns helps Pods find services by name instead of remembering the IP addresses
+                    it resolves service name to service IP
+
+        Example: An application Pod needs to connect to MySQL service, the pod asks coreDNS to find the MySQL service. 
+                 coreDNS looks up the servvice name in DNS. CoreDNS returns the IP address of the MySQL service. The pod
+                 connects to the MySQL service using the IP
+
+        To check if a pod is able to connect to a service in the k8s cluster we can use the default nslookup command
+
+         kubectl exec -it pod1 --nslookup kubernetes.default.svc.cluster.local
+
+           if we don't have nslookup command in our cluster WE NEED TO INSTALL IT . we can a container which already 
+           has nslookup command
+
+        summary: coreDNS allow us to use nslookup to lookup if a particular pod can be able to communicate with a 
+                 particular service in the k8s cluster
+                           
+      
                     
 
 
