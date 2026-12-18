@@ -693,10 +693,19 @@
                   - Password.
                   - Database port.
               4.  create the database secret using a manifest file and also a frontend deployment sing the credentials in 3
+      =============================================================================================================
+                            CNI (container network interface)
 
-
-
-
+               - Its provides network connectivity for pods
+               - Every Pod gets its own IP address through the CNI plugin
+               - Pods can communicate with each other without NAT
+               - k8s uses CNI plugins to set up pod networking automatically
+               - Without a CNI plugin, Pods cannot communicate across nodes
+               - Different CNI plugins offer different networking features and performance
+               - Popular CNI plugins include CALICO, FLANNEL, CILIUM, and WEAVE NET
+               - some CNI plugins also provide Network policies for security
+               - CNI works on every node to connect pods to the cluster
+               - Proper CNI configuration is essential for application communication.
 
 
 
