@@ -760,9 +760,25 @@
       As you add the file to the above path, kubelet reads and monitors the file, and goes to create a STATIC POD which is 
       managed by kubelet. The API server did not create the pod but it know about the pod (it shows Read-Only) mirror of
       the pod)
+      ====================================================================================================================
+                                    TAINTS AND TOLERATION
 
+      A taint is applied on a node
 
+               kubectl taint node (name) pod=name:Noschedule
+               
+      A toleration is applied on a pod to be able to schedule on the tainted node
+             create a deployment and define at the bottom the toleration for the node
 
+             toleration specification must match taint effect
+
+  ======================================================================================================================
+                          NODE SELECTOR
+      This is implemented with the help of labels. 
+      we add specific labels to our node in the deployment manifest with the help of the k8s conecept 
+      
+                                        (nodeselector ) at the bottom of the deployment file
+        Node selector is best used in Production (Not used in real life)
 
 
 
