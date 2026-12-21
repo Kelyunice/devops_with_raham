@@ -779,7 +779,12 @@
       
                                         (nodeselector ) at the bottom of the deployment file
         Node selector is best used in Production (Not used in real life)
+    ============================================================================================================
+                        NODE AFFINITY
 
+      label: requiredDuringSchedulingIgnoredDuringExecution
+
+           This means the "Key" and "values" must match during scheduling and after that both might not match
 
 
                                  
