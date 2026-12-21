@@ -745,12 +745,12 @@
                           then wait for few minutes for api pod to recreate
 
             admission controller creates the dependency of the missing object before you create it
+    ======================================================================================================================
 
-
-                               CRD
+                               CRD (custom resource definition)
             it helps you to create your own object inside the k8s cluster for your own specific use cases.
             
-        
+     ====================================================================================================================   
 
 
 
