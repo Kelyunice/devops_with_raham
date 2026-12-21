@@ -751,8 +751,9 @@
             it helps you to create your own object inside the k8s cluster for your own specific use cases.
             
      ====================================================================================================================   
-
-
+                                  STATIC PODS
+      During cluster creation all the components of the k8s are created and the y are created as static pods. All components 
+      created without the help of the API-server are considered as static pods
 
 
 
