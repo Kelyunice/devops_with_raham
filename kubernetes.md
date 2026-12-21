@@ -753,7 +753,13 @@
      ====================================================================================================================   
                                   STATIC PODS
       During cluster creation all the components of the k8s are created and the y are created as static pods. All components 
-      created without the help of the API-server are considered as static pods
+      created without the help of the API-server are considered as static pods. As long as you are adding a file to the path
+
+                              /etc/kubernetes/manifests/
+
+      As you add the file to the above path, kubelet reads and monitors the file, and goes to create a STATIC POD which is 
+      managed by kubelet. The API server did not create the pod but it know about the pod (it shows Read-Only) mirror of
+      the pod)
 
 
 
