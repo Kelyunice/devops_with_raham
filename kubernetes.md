@@ -800,6 +800,23 @@
                     Every deamonSet e.g Node exporters are schedulled using pod anti affinity
                         
       For Pod anti-affinity if Pod1 is Node1, Pod2 goes to Node 2
+      ======================================================================================================
+                                      INGRESS
+
+      It is used for path based routing to particular micro services.
+      
+      Generally if we want to work with a node , we need a node controller and if we want to work with ingress
+      we also need an ingress controller
+
+        Annotation in Ingress: is used to pass a message
+
+     first install the ingress controller:
+
+    kubectl create -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.2.1/deploy/static/provider/cloud/deploy.yaml
+
+    kubectl apply -f ingress.yml
+
+    kubectl get ing
 
 
                                  
