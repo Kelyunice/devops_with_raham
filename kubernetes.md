@@ -772,26 +772,33 @@
 
              toleration specification must match taint effect
 
+      It does not guarantee that a pod will not be scheduled on a different node
   ======================================================================================================================
                           NODE SELECTOR
-      This is implemented with the help of labels. 
+      This is implemented with the help of labels. It guarantee that a pod will be scheduled on a particular node 
+      but its is limited to 1 node only so if you have multiple node it will be difficult. 
+      
       we add specific labels to our node in the deployment manifest with the help of the k8s conecept 
       
                                         (nodeselector ) at the bottom of the deployment file
         Node selector is best used in Production (Not used in real life)
     ============================================================================================================
-                        NODE AFFINITY and ANTI AFFINITY
+                        NODE AFFINITY 
 
       label: requiredDuringSchedulingIgnoredDuringExecution
 
            This means the "Key" and "values" must match during scheduling and after that both might not match
 
      for node ANti-affinty we the "operator": NotIn to schedule on node not specified in the values section
+
+     It is mostly used when we have multiple nodes
      =======================================================================================================
                         POD AFFINITY AND ANTI-AFFINITY
 
       For pod affinity all pods must be scheduled on the same Node
-
+      
+                    Every deamonSet e.g Node exporters are schedulled using pod anti affinity
+                        
       For Pod anti-affinity if Pod1 is Node1, Pod2 goes to Node 2
 
 
