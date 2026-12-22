@@ -780,11 +780,19 @@
                                         (nodeselector ) at the bottom of the deployment file
         Node selector is best used in Production (Not used in real life)
     ============================================================================================================
-                        NODE AFFINITY
+                        NODE AFFINITY and ANTI AFFINITY
 
       label: requiredDuringSchedulingIgnoredDuringExecution
 
            This means the "Key" and "values" must match during scheduling and after that both might not match
+
+     for node ANti-affinty we the "operator": NotIn to schedule on node not specified in the values section
+     =======================================================================================================
+                        POD AFFINITY AND ANTI-AFFINITY
+
+      For pod affinity all pods must be scheduled on the same Node
+
+      For Pod anti-affinity if Pod1 is Node1, Pod2 goes to Node 2
 
 
                                  
