@@ -803,6 +803,8 @@
       ======================================================================================================
                                       INGRESS
 
+      It is used to expose application
+
       It is used for path based routing to particular micro services.
       
       Generally if we want to work with a node , we need a node controller and if we want to work with ingress
@@ -817,6 +819,19 @@
     kubectl apply -f ingress.yml
 
     kubectl get ing
+    ======================================================================================================
+                                  DEPLOYMENT STRATEGIES
+
+        1- ROLLING UPDATE:
+           once a new pod is created then one old one is deleted. One at a time (using maxsurge and maxunavailable at a time)
+           you can modify it
+        2- Recreating strategy:
+           Here all pods will be deleted first then new pods will be created. It has downtime.
+        3- CANARY
+           It is common social media app. A new feature(new version) can be released but its not available to all users
+           because is shifted progressively. first 25% of users, later 50%, then 75%
+        4- BLUE GREEN:
+           here we have 2 env . The blue the old env and green the new env
 
 
                                  
