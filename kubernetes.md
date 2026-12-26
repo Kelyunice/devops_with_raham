@@ -692,7 +692,7 @@
                   - Username.
                   - Password.
                   - Database port.
-              4.  create the database secret using a manifest file and also a frontend deployment sing the credentials in 3
+              4.  create the database secret using a manifest file and also a frontend deployment using the credentials in 3
       =============================================================================================================
                             CNI (container network interface)
 
