@@ -52,7 +52,7 @@
                - etcd down: The API server cannot reliably read or save cluster state, severely affecting cluster management.
                   Remember: The API server is the management gateway; etcd is the cluster's data store.
 
- 2- what the difference between a deployment, a Rs, and a pod- and why does k8s need all 3 layers instead of just one? if you edit a deploy"s image tag, what actually           happens underneath-does it touch the old rs or create a new one? how does this laying enable rolling updates and rollback specifically? Can you you have a rs without a      deployment managing it? would you ever do that in practice? friend brief answers please.
+ 2- what the difference between a deployment, a Rs, and a pod- and why does k8s need all 3 layers instead of just one? if you edit a deploy"s image tag, what actually           happens underneath-does it touch the old rs or create a new one? how does this laying enable rolling updates and rollback specifically? Can you have a rs without a      deployment managing it? would you ever do that in practice? friend brief answers please.
 
            A. Difference between Deployment, ReplicaSet and Pod
                             Think of them as three management layers:
