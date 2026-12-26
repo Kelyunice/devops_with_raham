@@ -856,10 +856,17 @@
             Here when creating the role,under service or use select "EKS-service" and "EKS-Pod identity"
  
         4- Create the pod identity association (Now attach the addons to the EKS cluster) 
+            verify if pod can communicate
 
+            kubectl -n media exec awscli --aws sts get-caller-identity  (print the identity of that aws user )
 
-        
-        5-
+          IN REAL NOT ALL PODS COMMUNICATE TO OUR S3 ONLY A PARTICULAR POD DOes
+          
+        5- IF a Pod identity is deleted or removed the pod can still communicate with the s3 bucket 
+
+           The default time out for any IAM role is 1 hour
+
+           even if the identity is deleted it will still access the s3 bucket its 1 hours expires
 
          
 
