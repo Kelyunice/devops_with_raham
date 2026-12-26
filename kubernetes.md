@@ -35,53 +35,62 @@
 
          A. Do running Pods keep serving traffic while the API server is down?
 
-             Yes. Existing Pods can continue running and serving traffic because they run on worker nodes. They don't need the API server for every request.
+             Yes. Existing Pods can continue running and serving traffic because they run on worker nodes. 
+                  They don't need the API server for every request.
 
         B. What can and cannot happen cluster-wide during the outage?
-           - Can happen: Existing Pods continue running, applications serve traffic, and existing network rules generally continue working.
-           - Cannot reliably happen: Creating or deleting Pods, scaling deployments, updating configurations, scheduling new Pods, or using kubectl to manage the cluster.
+           - Can happen: Existing Pods continue running, applications serve traffic, and existing network
+              rules generally continue working.
+           - Cannot reliably happen: Creating or deleting Pods, scaling deployments, updating configurations, 
+              scheduling new Pods, or using kubectl to manage the cluster.
         C. Where is cluster state stored?
 
-          In etcd, Kubernetes' distributed key-value database. It stores the cluster's desired and recorded state, including information about Pods, Deployments,
-          Services and other resources.
+          In etcd, Kubernetes' distributed key-value database. It stores the cluster's desired and recorded
+            state, including information about Pods, Deployments, Services and other resources.
 
         D. Why is etcd health more critical than API server health?
 
                 Because the API server relies on etcd to read and persist cluster state.
-               - API server down: The cluster loses its management interface, but existing workloads may continue running.
-               - etcd down: The API server cannot reliably read or save cluster state, severely affecting cluster management.
+               - API server down: The cluster loses its management interface, but existing workloads
+                                  may continue running.
+               - etcd down: The API server cannot reliably read or save cluster state, severely 
+                            affecting cluster management.
                   Remember: The API server is the management gateway; etcd is the cluster's data store.
 
- 2- what the difference between a deployment, a Rs, and a pod- and why does k8s need all 3 layers instead of just one? if you edit a deploy"s image tag, what actually           happens underneath-does it touch the old rs or create a new one? how does this laying enable rolling updates and rollback specifically? Can you have a rs without a      deployment managing it? would you ever do that in practice? friend brief answers please.
+ 2- what the difference between a deployment, a Rs, and a pod- and why does k8s need all 3 layers 
+    instead of just one? if you edit a deploy"s image tag, what actually happens underneath-does it 
+    touch the old rs or create a new one? how does this laying enable rolling updates and rollback 
+    specifically? Can you have a rs without a deployment managing it? would you ever do that in practice?
+    friend brief answers please.
 
            A. Difference between Deployment, ReplicaSet and Pod
                             Think of them as three management layers:
                     
-                    Component	                                   Responsibility
-                    Deployment	                       Manages application updates and rollbacks.
-                    ReplicaSet (RS)	                   Ensures the required number of Pods are running.
-                    Pod	                               Runs your application container(s).
+                    Component	                             Responsibility
+                    Deployment	                    Manages application updates and rollbacks.
+                    ReplicaSet (RS)	               Ensures the required number of Pods are running.
+                    Pod	                           Runs your application container(s).
 
 
           B. Why does Kubernetes need all three?
-                         Because each has a different responsibility:
-                    - Deployment: controls the application lifecycle.
-                    - ReplicaSet: maintains the number of replicas.
-                    - Pod: actually runs the application.
-                       Separating responsibilities makes updates, scaling and recovery easier.
+                    Because each has a different responsibility:
+                - Deployment: controls the application lifecycle.
+                - ReplicaSet: maintains the number of replicas.
+                - Pod: actually runs the application.
+                  Separating responsibilities makes updates, scaling and recovery easier.
 
           C. What happens when you change a Deployment's image tag?
                        For example, you change:
 
-                                nginx:1.25 → nginx:1.27
+                       nginx:1.25 → nginx:1.27
 
                            Kubernetes:
-                        1. Detects the Deployment template has changed.
-                        2. Creates a new ReplicaSet for nginx:1.27.
-                        3. Gradually creates new Pods.
-                        4. Gradually scales down the old ReplicaSet.
-                        5. Eventually, the new ReplicaSet manages the desired number of Pods.
-                       Important: It creates a new ReplicaSet; it does not simply overwrite the old one.
+                     1. Detects the Deployment template has changed.
+                     2. Creates a new ReplicaSet for nginx:1.27.
+                     3. Gradually creates new Pods.
+                     4. Gradually scales down the old ReplicaSet.
+                     5. Eventually, the new ReplicaSet manages the desired number of Pods.
+                  Important: It creates a new ReplicaSet; it does not simply overwrite the old one.
           
           D. How do rolling updates and rollbacks work?
               - Rolling update: Kubernetes gradually replaces old Pods with new Pods, helping avoid downtime.
@@ -93,30 +102,34 @@
 
                    Would you do it in practice?
 
-                   Usually, no. Deployments are preferred because they provide rolling updates, rollback and easier application management.
+      Usually, no. Deployments are preferred because they provide rolling updates, rollback and easier application management.
 
                  Remember this for interviews:
                    - Deployment = manages releases.
                    - ReplicaSet = maintains replicas.
                    - Pod = runs containers.
 
-    =========================================================================================================================================
+       ==========================================================================================================
 
                                            NOTES
 
-      we can deploy app using Ec2, lambda , container. In mordern world we use k8s pods which run on the back end
+      we can deploy app using Ec2, lambda , container. In mordern world we use k8s pods which run on the
+       back end
 
-      A pod is the smallest unit in k8s and are ephemeral (short living object). Usually a pod can have 1 or more containers. containers in a
-      pod share the same storage volume and network namespace .
+      A pod is the smallest unit in k8s and are ephemeral (short living object). Usually a pod can have
+      1 or more containers. containers in a pod share the same storage volume and network namespace .
 
                                  MULTI CONTAINER
 
-      INIT: When you need to download the code, library and dependencies. ones this is done the container dies down (e.g connecting the databases,
-            libraries and dependencies. Its a temporary container and runs sequentially to the main container. It used for setup and health checks
+      INIT: When you need to download the code, library and dependencies. ones this is done the container
+            dies down (e.g connecting the databases,
+            libraries and dependencies. Its a temporary container and runs sequentially to the main container.
+            It used for setup and health checks
 
-      SIDECAR CONTAINER:here we have the main container which runs the app, since user are doing to accessing the app the logs generated in the 
-                        process are given to the sidecar container ( logging, monitoring, proxy and security). It has a continuous lifecycle to
-                        the main container and runs parallel to the main container.
+      SIDECAR CONTAINER:here we have the main container which runs the app, since user are doing to accessing
+                        the app the logs generated in the process are given to the sidecar container ( logging,
+                        monitoring, proxy and security). It has a continuous lifecycle to the main container
+                        and runs parallel to the main container.
 
       interview Question: how do logs collected in one container find itself in another container
       
@@ -124,29 +137,30 @@
 
       Interview Question 2: How do you check the logs when you are running 2 containers inside the same pod?
                          kubectl logs (deployment name) -c (container name)
-      ========================================================================================================================================
+      ============================================================================================================
 
                                         JOBS
       - Job is like a pod which can perform activity in a k8s cluster. Jobs are mostly for one time activities .e.g 
-      - cronjobs are used for jobs that run regularly on a daily basis. cronjobs create jobs, jobs create pods , and the pods perform the 
-          particular activity
+      - cronjobs are used for jobs that run regularly on a daily basis. cronjobs create jobs, jobs create
+         pods , and the pods perform the particular activity
                          kubectl get cronjobs.batch
 
-      ==============================================================================================================================
+      ==========================================================================================================
 
                                  METRIC SERVER
 
-      - when we have hubernetes object it cannot monitor the metrics so we need metric server to collect metrics from pods/nodes
+      - when we have hubernetes object it cannot monitor the metrics so we need metric server to collect 
+         metrics from pods/nodes
+         
          (CPU, RAM,Disk, etc)
-
-      ==============================================================================================================================
+      ==========================================================================================================
 
                                HPA and VPA
 
-        - HORIZONTAL POS AUTOSCALER:
-          It automatically increases or decreases pod counts based on CPU, memory, or custom metrics. For example we have an 
-          E-commerce app having website traffic increase during sales. HPA automatically scales pods from 2 - 10 . After traffic 
-          reduces HPA scales pods back to save cost. 
+     - HORIZONTAL POS AUTOSCALER:
+        It automatically increases or decreases pod counts based on CPU, memory, or custom metrics. For example 
+        we have an E-commerce app having website traffic increase during sales. HPA automatically scales pods 
+        from 2 - 10 . After traffic reduces HPA scales pods back to save cost. 
 
         - WHY HPA IS USED
           It handeles sudden traffic spikes
@@ -158,13 +172,13 @@
           ========================================================================================================
 
            - start by creating a deployment 
-                    =>> kubectl create deployment (name) --replicas (number) --image (which image) --dry-run=client -o yaml
-                    ==>> repeat command > deployment.yml
-                    =>> kubectl create -f deployment.yml
+                =>> kubectl create deployment (name) --replicas (number) --image (which image) --dry-run=client -o yaml
+                ==>> repeat command > deployment.yml
+                =>> kubectl create -f deployment.yml
            - create autoscaling manifest
-                    =>> kubectl autoscale deployment kely --cpu (if it reach what %) --min 2 --max 10 --dry-run=client -o yaml
-                    =>> repeat command > hpa.yml
-                    =>> kubectl create hpa.yml
+              =>> kubectl autoscale deployment kely --cpu (if it reach what %) --min 2 --max 10 --dry-run=client -o yaml
+              =>> repeat command > hpa.yml
+              =>> kubectl create hpa.yml
 
             to check if hpa works 
              - go back to aws and connect the vm
@@ -173,15 +187,15 @@
              - apt update && apt install stress -y && stress -cpu 10
              -  kubectl get po -w to get plus pods ip addres
 
-            Interview Question: after increasing the pods due to high traffic how do you reduce the pods when loads is less?
+        Interview Question: after increasing the pods due to high traffic how do you reduce the pods when loads is less?
                                We use stabilising window to provide custom scale down.
                                  here you can use the % base method or you define the value based also
           
-    ========================================================================================================================================
+    ====================================================================================================================
           HOW IT WORKS
-            - HPA monitors metrics from Metric server, it checks CPU/memory utilization and based on threshold it scales Pods automatically.
+  - HPA monitors metrics from Metric server, it checks CPU/memory utilization and based on threshold it scales Pods automatically.
 
-            - No pod restart and is good for stateless apps
+  - No pod restart and is good for stateless apps
 
                    VERTICAL POD AUTOSCALER
 
@@ -198,7 +212,7 @@
           - VPA observes Pod resources usage history
           - It recommends or updates CPU/Memory requests
           - Sometimes Pods are restarted to apply changes and its good for resource-heavy apps
-      =====================================================================================================================
+      ===============================================================================================================
                            CONFIGMAPS AND SECRETS
            This used when we want to pass like a name or password into a pod.
            we create the configMap first then we inject it into the pod
