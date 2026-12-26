@@ -842,11 +842,26 @@
         2- when we have pods running in the back(service), we nee to upload the data to S3. How can we give access 
            to a specific pod only to upload data to S3
 
-           We can use EEKS POD IDENTITY
+           We can use EKS POD IDENTITY
 
            how to do this
-           1- create the EKS cluster
+           1- check the EKS workload identity on all setups (create the pod identity by adding the addons)
+           2- Give an IAM custom policy not IAM ROLE ( you can also use create from JSON and edit the bucket
+              name on the file)
+              
+              Bucket name should be the name of an existing bucket you already created.
+
+              policy name can be anything
+        3- Create a Role for the pod identity and add to the Pod
+            Here when creating the role,under service or use select "EKS-service" and "EKS-Pod identity"
+ 
+        4- Create the pod identity association (Now attach the addons to the EKS cluster) 
+
+
         
+        5-
+
+         
 
 
 
