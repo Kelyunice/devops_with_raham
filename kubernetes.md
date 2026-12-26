@@ -832,10 +832,21 @@
            because is shifted progressively. first 25% of users, later 50%, then 75%
         4- BLUE GREEN:
            here we have 2 env . The blue the old env and green the new env
-  =========================================================================================================
+    =========================================================================================================
 
-                                 
-                
+                                 POD IDENTITY
+         1-  Usually when we build an image we push it to ECR or any private image registry. 
+          
+             NEVER USE LATEST IMAGE in prod, always use a version tag
+
+        2- when we have pods running in the back(service), we nee to upload the data to S3. How can we give access 
+           to a specific pod only to upload data to S3
+
+           We can use EEKS POD IDENTITY
+
+           how to do this
+           1- create the EKS cluster
+        
 
 
 
