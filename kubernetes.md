@@ -213,6 +213,8 @@
           - It recommends or updates CPU/Memory requests
           - Sometimes Pods are restarted to apply changes and its good for resource-heavy apps
       ===============================================================================================================
+
+    
                            CONFIGMAPS AND SECRETS
            This used when we want to pass like a name or password into a pod.
            we create the configMap first then we inject it into the pod
@@ -292,7 +294,9 @@
                           Distributed sytems : Kafka, Zookeeper
                           
       stateless are those which stores data temporarily
-    ==================================================================================================================
+    ==============================================================================================================
+
+    
                               PV and PVC (EBS)
         In k8s we have 3 types of volumes 
 
