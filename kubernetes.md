@@ -883,9 +883,18 @@
              or we simple audit the pod where it will be created but will not be running because of the access 
              and secret keys ( to check kubectl get policyreport -A and look for PASS FAIL)
 
+         =====================================================================================================
 
+                                Snyk
+                                
+           If we want to implement security in dependency level - dependeabot
+           but if we want to implement security in container level - trivy or appseck
 
+           if we wan to use a common tool for all of them we use snyk
+         
 
+          -  it is a developer security platform that helps teams find and fix vulnerabilities in application
+             dependencies , source code, container images and infrastructure as code (IAC). It's opensource but its not free
 
 
 
