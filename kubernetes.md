@@ -834,7 +834,7 @@
            here we have 2 env . The blue the old env and green the new env
     =========================================================================================================
 
-                                 POD IDENTITY
+                  POD IDENTITY 9Alternetive is IRSA through OIDC identity provider, it is used if works and env don't support PI) 
          1-  Usually when we build an image we push it to ECR or any private image registry. 
           
              NEVER USE LATEST IMAGE in prod, always use a version tag
@@ -862,13 +862,26 @@
 
           IN REAL NOT ALL PODS COMMUNICATE TO OUR S3 ONLY A PARTICULAR POD DOes
           
-        5- IF a Pod identity is deleted or removed the pod can still communicate with the s3 bucket 
+        5- IF a Pod role is deleted or removed the pod can still communicate with the s3 bucket, but 
+            if we disable the policy completely it wouldn't work.
 
-           The default time out for any IAM role is 1 hour
+           The default time out for any IAM role is 1 hour. it can be edited but max is 3 months
+           all credential in the pod will still be available because they are static credentials
 
            even if the identity is deleted it will still access the s3 bucket its 1 hours expires
+      ===================================================================================================
 
-         
+                KYVERNO (used to limit pod access and secret keys) Alternative is Admission controller
+                
+          - it is used to write all the policies for resources in the cluster, For example  
+               all pods should not create with credentials
+               pods running with latest image should be blocked
+               all pods running without security context should be blocked
+          - install kyverno through Helm charts
+
+          -  we can either block the creation of pods which don't respect our defined policies by using " Denied"
+             or we simple audit the pod where it will be created but will not be running because of the access 
+             and secret keys ( to check kubectl get policyreport -A and look for PASS FAIL)
 
 
 
