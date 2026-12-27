@@ -922,8 +922,28 @@
               access key, secret key and user
            Instead of IAM we can use OIDC to make sure secure connection will be there
 
+      1-
 
+      2-
 
+      3-  An aws account with permission to create IAM OIDC providers, IAM roles/policies and an s3 state bucket
+          - a github repo
+          - Terraform CLI (use the the same version locally and in CI)
+          - AWS CLI v2
+          - GIt.
+          - A protected main branch
+                check your local toold
+                           aws --version
+                           terraform version
+                           git --version
+
+                aws sts get-caller-identity
+
+     4- Understand the 2 IAM policies
+                IAM has 2 concepts
+                - Trust policy = purpose  (who can assume the role?) ==> can this GitHub workflow log in?
+                - Permissions policy = What can the role do after login? ==>> can terraform create this VPC,
+                  s3 bucket, IAM role, etc?
       
 
     
