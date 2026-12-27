@@ -961,8 +961,17 @@
              - open Github repo ==>> settings ==>> environments ==>> new env ==>> name: production
              - enable Required reviewers and add the appropriate prod approvers
              - Enable Deployment branches and tags restrictions ==>> Allow only the MAIN branch ==>> save the env
+     8- create the IAM deployment role
 
+          - Trusted entity type: Web identity
+          - Identity provider: token.actions.githubusercontent.com
+          - Audience: sts.amazonaws.com
+          - create the role with a descriptive name ==>> GitHubTerraformProductionRole
 
+         DON NOT ATTACH : AdministratorAccess
+
+          - create the role, then edit its Trust relationships
+        Before triggeriing the pipeline Add the secrets in github
 
 
 
