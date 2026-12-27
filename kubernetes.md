@@ -912,8 +912,11 @@
          
 
           -  it is a developer security platform that helps teams find and fix vulnerabilities in application
-             dependencies , source code, container images and infrastructure as code (IAC). It's opensource but its not free
+             dependencies , source code, container images and infrastructure as code (IAC). It's opensource
+             but its not free
+        =====================================================================================================
 
+                     OIDC (in real life when you want to give permission to 3rd party we use IAM)
 
 
 
