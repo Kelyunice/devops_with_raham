@@ -1,0 +1,35 @@
+1- Terraform tried to recreate the existing EKS cluster.
+    Changed the cluster name from raham-cluster-1 to raham-cluster-2.
+    
+2- Cluster creation failed because the old cluster name was already in use.
+    Created raham-cluster-2 successfully.
+    
+3- EKS managed node group failed.
+   Investigated the EC2 instance, IAM role, security groups and boot logs
+   
+4- Node group showed CREATE_FAILED
+   Deleted the failed node group from the AWS Console
+   
+5- Possible Kubernetes networking/add-on issue.
+   Added vpc-cni, kube-proxy and coredns as EKS-managed add-ons in eks.tf.
+   
+6- Conflicting add-on configuration advice.
+    Final decision: keep bootstrap_self_managed_addons = false and use the managed add-ons configuration.
+    
+7- Terraform workflow was running automatically.
+   Changed the workflow trigger to workflow_dispatch so it runs manually only.
+   
+8- Terraform formatting failed.
+    Corrected indentation in the cluster_addons block
+
+9- GitHub Actions could not authenticate with AWS through OIDC.
+   Corrected the IAM role trust relationship.
+   
+10- OIDC trust policy conditions were conflicting
+     Reviewed the conditions and retained the correct audience (sts.amazonaws.com) and GitHub production 
+     environment subject.
+     
+11- GitHub Actions needed permission to request an OIDC token.
+    Ensured the workflow had id-token: write permission.
+
+
