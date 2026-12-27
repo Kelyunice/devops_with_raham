@@ -944,9 +944,23 @@
                 - Trust policy = purpose  (who can assume the role?) ==> can this GitHub workflow log in?
                 - Permissions policy = What can the role do after login? ==>> can terraform create this VPC,
                   s3 bucket, IAM role, etc?
-      
 
-    
+     5-  Create the GitHub OIDC identity provider in AWS
+
+          AWS console ==>> IAM ==> identity provider ==>> Add provider  ==> Provider type: OpenID Connect 
+              provider URL == https://token.actions.githubusercontent.com
+              AUdience = sts.amazonaws.com
+     6- Get the Immutable GitHub repo and owner IDs
+            Download GitHub cli for windows ==>> winget install --id GitHub.cli
+
+            curl.exe -s https://api.github.com/repos/devopsbyraham/eks-code |
+                 jq '{owner: .owner.login,owner_id: .owner.id, repository: .name, repository_id: .id}'
+
+     7- create the GitHub production env
+
+             - open Github repo ==>> settings ==>> environments ==>> new env ==>> name: production
+             - enable Required reviewers and add the appropriate prod approvers
+             - Enable Deployment branches and tags restrictions ==>> Allow only the MAIN branch ==>> save the env
 
 
 
