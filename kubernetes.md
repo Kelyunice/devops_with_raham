@@ -916,7 +916,11 @@
              but its not free
         =====================================================================================================
 
-                     OIDC (in real life when you want to give permission to 3rd party we use IAM)
+                     OIDC
+
+           (in real life when you want to give permission to 3rd party we use IAM)
+              access key, secret key and user
+           Instead of IAM we can use OIDC to make sure secure connection will be there
 
 
 
