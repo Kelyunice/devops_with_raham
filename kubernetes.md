@@ -1074,18 +1074,384 @@
         Smoke test and monitor the app level metrics
 
 III- How do you handle a rollback if an EKS control plane upgrade causes unexpected issues?
-    ==============================================================================================
 
+      EKS control-plane upgrades cannot be rolled back to the previous Kubernetes minor version.
+   
+       1. Identify the problem: Check EKS cluster health, events, logs and API server connectivity.
 
+       2. Stabilize workloads: Keep existing worker nodes running if they are compatible with the upgraded
+           control plane. Avoid unnecessary node replacements.
 
+      3. Fix compatibility issues: Update incompatible add-ons, API configurations or Kubernetes resources.
 
+      4. Protect application availability: Ensure healthy replicas remain available and traffic continues
+        flowing.
 
+      5. Recover if necessary: If the cluster is seriously affected, restore workloads into a separately
+         prepared recovery cluster using backups and infrastructure-as-code.
 
+     6. Monitor: Confirm that nodes, add-ons and applications are healthy.
 
+         Interview-ready answer:
 
+     "I would first investigate the issue and stabilize workloads. Since EKS control-plane upgrades cannot
+      be downgraded, I would fix compatibility problems rather than   attempt a version rollback. If recovery
+      is not possible, I would fail over to a separately prepared cluster using backups and infrastructure-as-code."
 
+      Upgrade: control plane ==>> add-ons ==>> worker nodes ==>> Validate and remove old nodes
+      
+                  ============= Kubernetes Availability & Resilience ========================
 
+IV- Q4. Design a highly available architecture for a stateless web application running on EKS across multiple 
+        Availability Zones. What specific Kubernetes and AWS constructs would you use?
 
+             I would design the EKS architecture across at least three Availability Zones, using 
+             Kubernetes replicas, AWS load balancing, and managed networking to eliminate single points of failure. 
 
+             1. AWS architecture
+                 - VPC: Public and private subnets across three AZs.
+                 - Application Load Balancer (ALB): Distributes incoming traffic across healthy application targets.
+                 - NAT Gateway: One per AZ for resilient outbound connectivity.
+                 - EKS: Managed control plane with worker nodes distributed across AZs.
+            2. Kubernetes constructs
+                 - Deployment: Run at least three application replicas.
+                 - Pod anti-affinity / Topology Spread Constraints: Distribute pods across AZs.
+                 - Service (ClusterIP): Provides stable internal access to pods.
+                 - Ingress + AWS Load Balancer Controller: Routes external traffic through ALB.
+                 - Horizontal Pod Autoscaler (HPA): Scales pods based on CPU or memory.
+                 - Pod Disruption Budget (PDB): Limits voluntary disruptions.
+                 - Readiness and Liveness Probes: Detect unhealthy application instances.
 
+               Interview-ready answer
+             "I would deploy EKS across three Availability Zones, with worker nodes in private subnets. 
+              I would use an ALB with the AWS Load Balancer Controller to distribute traffic. At Kubernetes 
+              level, I would use Deployments with multiple replicas, topology spread constraints, readiness
+              probes, HPA and Pod Disruption Budgets. This ensures that if one pod, node or Availability Zone
+              fails, traffic can continue flowing to healthy replicas in other zones."
+
+V-  What is the difference between high availability at the control plane level versus the application/workload 
+     level, and how do you ensure both on EKS?
+
+              1. Control plane high availability
+                 This ensures the Kubernetes management system remains available.
+
+                 The control plane manages:
+                     - API server
+                     - Scheduler
+                     - Controller manager
+                     - etcd (cluster state)
+                 How I ensure it on EKS:
+                     - EKS provides a managed control plane.
+                     - AWS distributes the control plane across multiple Availability Zones.
+                     - I monitor EKS cluster health and API availability.
+              
+              2. Application/workload high availability
+               This ensures the applications running inside Kubernetes remain available even when pods or nodes fail.
+
+                How I ensure it:
+                   - Run multiple pod replicas using Deployments.
+                   - Distribute pods across multiple AZs using topology spread constraints.
+                   - Use an ALB to distribute incoming traffic.
+                   - Use readiness and liveness probes.
+                   - Use HPA to scale workloads.
+                   - Use Pod Disruption Budgets to limit voluntary disruptions.
+
+                      Interview-ready answer
+                  "Control plane high availability ensures Kubernetes management components remain operational,
+                  while workload high availability ensures applications continue serving users during failures. 
+                  On EKS, AWS manages control plane availability across multiple AZs. For workloads, I use 
+                  multiple replicas, distribute pods across AZs, configure health probes, HPA, PDBs and an 
+                  Application Load Balancer. Together, these provide high availability at both levels."
+
+VI- A single node goes down unexpectedly in production. Walk through what happens automatically in Kubernetes 
+    and what you'd verify manually afterward.
+
+             when a worker node goes down unexpectedly, Kubernetes tries to keep the application running
+             by moving workloads to healthy nodes.
+
+            1. What happens automatically?
+           - Node failure detection: Kubernetes detects that the node is no longer responding. The node 
+             condition eventually changes to NotReady.
+           - Pod status changes: Pods running on that node become unavailable from Kubernetes' perspective.
+           - Traffic stops: The Service stops sending traffic to pods that are no longer considered ready.
+           - Pod replacement: The Deployment controller creates replacement pods to maintain the desired 
+             replica count.
+           - Rescheduling: The scheduler places replacement pods on other healthy nodes, provided sufficient 
+             resources are available.
+           - Traffic recovery: Once replacement pods pass their readiness probes, they become eligible to 
+             receive traffic again.
            
+           2. What would I verify manually?
+           
+               I would run these commands:
+ 
+                      Command	                              What I check
+                kubectl get nodes	                      Identify the failed node
+                kubectl get pods -A -o wide	            Check pod locations and statuses
+                kubectl get deployments -A	            Verify desired and available replicas
+                kubectl get events -A	                  Investigate scheduling and node errors
+                kubectl get pdb -A	                    Check disruption budget status
+
+                  I would also check:
+               - AWS EC2 instance status checks.
+               - Auto Scaling Group or managed node group health.
+               - CloudWatch logs and metrics.
+               - Application availability through the ALB.
+
+                   Interview-ready answer
+              "If a worker node fails, Kubernetes detects the node failure and marks it NotReady. 
+              The Service stops routing traffic to unhealthy pods. The Deployment controller works 
+              to maintain the desired replica count by creating replacement pods, which the scheduler 
+              places on healthy nodes with sufficient capacity. I would manually verify node status, 
+              pod health, deployment replicas, events, AWS instance health and application availability."
+
+             Important: Kubernetes does not automatically repair every failed EC2 instance. For node 
+             replacement, I would also ensure the EKS managed node group's Auto Scaling Group can launch 
+             replacement instances.
+
+                   =========================== EKS =============================================
+                   
+VII - Explain the shared responsibility model between AWS and the customer for an EKS cluster.
+
+            The shared responsibility model means AWS manages the underlying EKS infrastructure, while
+            the customer is responsible for configuring and securing the Kubernetes environment and
+            applications running on it.
+
+            1. AWS responsibility
+              AWS is responsible for the infrastructure and managed control plane.
+            - Managing the EKS control plane.
+            - Maintaining the Kubernetes API server.
+            - Managing control-plane availability across multiple AZs.
+            - Securing the underlying infrastructure.
+            - Maintaining the physical data centres, networking and hardware.
+            - Patching and maintaining the managed control-plane infrastructure.
+            
+            2. Customer responsibility
+               As the DevOps engineer, you are responsible for how the cluster is configured and used.
+            - Managing worker nodes and node groups.
+            - Securing Kubernetes workloads and containers.
+            - Managing IAM roles and permissions.
+            - Configuring network policies and security groups.
+            - Managing Kubernetes RBAC.
+            - Updating cluster add-ons and worker nodes.
+            - Monitoring applications and managing backups.
+            - Managing secrets and application configurations.
+
+               Interview-ready answer
+              "The shared responsibility model means AWS is responsible for securing and maintaining the 
+              underlying EKS infrastructure and managed control plane, while the customer is responsible 
+              for securing and managing worker nodes, IAM permissions, Kubernetes RBAC, networking 
+              configurations, add-ons and application workloads. Some areas, such as networking and IAM,
+              involve shared responsibilities."
+
+VIII- How would you design IAM access for a multi-team EKS cluster where each team should only manage 
+      their own namespace?
+
+             I would use IAM authentication + Kubernetes RBAC to implement namespace-level access control.
+
+             1. Create separate namespaces
+                 For example:
+              - dev-team
+              - qa-team
+              - frontend-team
+              - backend-team
+           
+            2. Create IAM roles for each team
+                I would create separate IAM roles:
+             - DevTeamRole
+             - QATeamRole
+             - FrontendTeamRole
+             - BackendTeamRole
+               Each team assumes its own IAM role to access EKS.
+
+            3. Configure EKS access entries
+                I would associate each IAM role with an EKS access entry.
+
+              This allows EKS to authenticate team members using their IAM identities.
+
+            4. Configure Kubernetes RBAC
+               Create a Role and RoleBinding for each namespace.
+
+              For example, the Dev team's Role would grant permissions to manage deployments, 
+              pods and services inside the dev-team namespace.
+
+            5. Enforce least privilege
+               - Dev team cannot manage QA resources.
+               - QA team cannot manage Dev resources.
+               - Only platform administrators have cluster-wide administrative access.
+               - Avoid giving developers cluster-admin permissions.
+
+              Interview-ready answer
+           "I would create separate IAM roles for each team and configure EKS access entries to authenticate 
+           them. Then I would use Kubernetes RBAC with namespace-specific Roles and RoleBindings to restrict
+           each team to its own namespace. I would follow the principle of least privilege and reserve 
+           cluster-wide permissions for platform administrators."
+
+IX-  What are the trade-offs between EKS managed node groups, self-managed node groups, and Fargate,
+        and how would you choose for a given workload?
+
+        The main difference is how much infrastructure management you want to handle yourself.
+
+        "I would choose based on workload requirements, operational complexity and cost. For most production
+        applications, I prefer EKS managed node groups because they simplify node lifecycle management while
+        retaining EC2 flexibility. I would use self-managed nodes when I need greater control over the 
+        infrastructure or custom configurations. For lightweight workloads that don't require node-level 
+        access, I would consider Fargate to avoid managing worker nodes."
+
+            ========================  HELM =========================================================
+            
+X- Your team manages the same application across dev, staging, and production using Helm. How do you 
+    structure charts and values to avoid duplication while keeping environments safely isolated?
+
+          I would use one reusable Helm chart with separate values files for each environment.
+          This avoids duplicating Kubernetes manifests while allowing each environment to have its 
+          own configuration.
+
+         1. Structure the Helm repository
+            - templates/: Shared Kubernetes manifests. (deployment.yml, service.yml,ingress.yml,hpa.yml)
+            - values.yaml: Common default configuration.
+            - dev-values.yaml: Development settings.
+            - staging-values.yaml: Staging settings.
+            - production-values.yaml: Production settings.
+
+         2. Keep environment configurations separate
+           - dev-values.yaml ( replicaCount=1, cpu:100m, memory:128mi)
+           - stag-values.yaml (replicaCount=2, cpu:200m, memory:250mi)
+           - prod-values.yaml (replicaCount=3, cpu:500m, memory:512mi)
+
+         3. Isolate environments
+            I would use separate Kubernetes namespaces:
+          - dev
+          - staging
+          - production
+        
+           I would also configure:
+          - Separate IAM permissions and RBAC.
+          - Separate secrets for each environment.
+          - Separate resource quotas and limits.
+          - Separate ingress hostnames.
+          - Separate production approval processes.
+           For stronger isolation, especially in production, I would consider separate EKS clusters or AWS accounts.
+
+        4. Deploy using Helm
+          - helm upgrade --install myapp ./my-application -n dev --create-namespace -f
+             environments/dev-values.yaml
+          - helm upgrade --install myapp ./my-application -n staging --create-namespace -f
+              environments/staging-values.yaml
+          - helm upgrade --install myapp ./my-application -n prod --create-namespace -f 
+            environments/prod-values.yaml
+
+           "I would maintain one reusable Helm chart containing common Kubernetes templates and use 
+           separate values files for development, staging and production. Each environment would have 
+           its own namespace, secrets, resource limits and access permissions. I would automate deployments 
+           through CI/CD, promoting tested image versions from development to staging and production, 
+           with approval gates for production. This reduces duplication while maintaining environment isolation."
+
+XI- A Helm upgrade partially fails midway through, leaving the release in a broken state. How do you diagnose and recover?
+
+          If a Helm upgrade partially fails, I would first identify what failed, check the release 
+          history, and then decide whether to fix forward or roll back.
+
+          1- Diagnose the problem
+             helm list -n production
+             helm history myapp -n production
+             helm status myapp -n production
+          2. Investigate Kubernetes resources
+             kubectl get pods -n production
+             kubectl get deployments -n production
+             kubectl get events -n production --sort-by=.metadata.creationTimestamp
+             kubectl describe pod <pod-name> -n production
+             kubectl logs <pod-name> -n production
+          3. Recover the release
+             Option A: Roll back
+            If the previous release was healthy, roll back to it:
+             helm rollback myapp 2 -n production
+             
+             Option B: Fix forward
+             If the problem is a configuration or image issue, correct the values or chart and upgrade again
+           4. Validate recovery
+              Confirm:
+             - Release status is deployed.
+             - All pods are Running and Ready.
+             - Desired replicas are available.
+             - Application is responding to requests.
+           5. Prevent future failures
+              I would use:
+             - helm upgrade --atomic to automatically roll back failed upgrades where supported.
+             - helm upgrade --wait to wait for resources to become ready.
+             - CI/CD validation before production deployment.
+             - Health checks and monitoring.
+             - Tested chart versions and image tags.
+
+          Interview-ready answer
+          "I would first check the Helm release status and history, then inspect Kubernetes pods, deployments,
+          events and logs to identify the failure. If the previous revision was healthy, I would use Helm 
+          rollback. If the issue is a configuration or application problem, I would fix forward with another 
+          upgrade. Finally, I would verify that all resources are healthy and use Helm atomic upgrades and 
+          readiness checks to reduce the risk of future failures."
+
+          Important: Helm rollback does not automatically reverse database migrations or external changes made 
+          by hooks. Those need separate recovery planning.
+            
+XII-  How do you manage Helm chart dependencies (subcharts) for a microservices application, and how do 
+      you handle version pinning across environments?
+
+         I would manage Helm dependencies using Chart.yaml, version pinning and a Chart.lock file to ensure 
+         consistent deployments across development, staging and production.
+
+        1. Manage dependencies using Chart.yaml
+             Suppose my application has three microservices:
+           - Frontend
+           - Backend
+           - Payment service
+          I can define them as subcharts in the parent chart.
+
+         2. Generate Chart.lock
+         3. Handle version pinning across environments
+          I would use the same chart and dependency versions across dev, staging and production.
+
+            Only environment-specific values would change.
+
+         4. Control upgrades
+            hen a new subchart version is released:
+           1. Update the dependency version in Chart.yaml.
+           2. Run helm dependency update.
+           3. Test in development.
+           4. Promote to staging.
+           5. Get production approval.
+           6. Deploy the same tested chart version to production.
+
+           Interview-ready answer
+          "I manage Helm subcharts through the dependencies section in Chart.yaml, where I specify the chart
+          repositories and exact versions. I generate and commit Chart.lock to ensure reproducible builds. 
+          Across dev, staging and production, I maintain the same dependency versions and change only 
+          environment-specific values. When upgrading a dependency, I test it in development, promote it through 
+          staging and deploy the tested version to production."
+
+Remember: Chart.yaml defines dependencies, Chart.lock locks their resolved versions, and helm dependency build reproduces them.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      
