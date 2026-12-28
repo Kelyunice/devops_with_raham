@@ -973,12 +973,119 @@
           - create the role, then edit its Trust relationships
         Before triggeriing the pipeline Add the secrets in github
 
+    ==================================================================================================
+
+                  In real life we use separate workflows
+        1-
+        2- 
+
+     ===============================================================================================
+
+                       K8S VERSION UPGRADES AVAILABILITY, EKS AND HELMS
+
+        I- You're leading an upgrade of a production EKS cluster from one minor version to the next with
+           zero-downtime requirement.
+
+           Walk me through your upgrade strategy end-to-end?
+
+          End-to-end EKS upgrade strategy
+            1. Pre-upgrade assessment
+              - Check the current Kubernetes version.
+              - Review deprecated APIs and incompatible workloads.
+              - Check node health, available capacity and cluster add-ons.
+             - Back up important resources and Terraform state.
+           2. Test in a non-production environment
+   
+               Upgrade a staging cluster first.
+   
+                 Test application compatibility, networking, storage and deployments.
+           3. Upgrade the EKS control plane
+   
+              Upgrade the EKS control plane to the next minor version.
+   
+                For example, Kubernetes 1.35 → 1.36.
+   
+                EKS manages the control-plane upgrade. Check cluster health afterwards.
+           4. Upgrade EKS add-ons
+   
+                 Upgrade compatible versions of:
+               - VPC CNI
+               - CoreDNS
+               - kube-proxy
+               - EBS CSI driver, if installed
+                  Validate that all add-ons are healthy.
+           5. Upgrade worker nodes gradually
+   
+                 I would use a rolling node replacement strategy.
+               - Create a new node group with the upgraded Kubernetes version.
+               - Ensure the new nodes become Ready.
+               - Cordon and drain old nodes gradually.
+               - Allow workloads to move to the new nodes.
+               - Remove the old node group after validation.
+            6. Validate application health
+   
+                      Check:
+                - Application availability.
+                - Pod readiness.
+                - Service connectivity.
+                - Ingress and load balancer traffic.
+                - Logs, metrics and alerts.
+              Confirm that users are not experiencing downtime.
+            7. Clean up and monitor
+   
+               Remove the old node group after confirming stability.
+               Continue monitoring application performance and cluster health.
+
+                           ============ How I would prevent downtime ============================
+
+                 FEATURE                              PURPOSE
+             Multiple replicas                       Keeps application instances available
+            Pod Disruption Budget (PDB)             Limits voluntary pod disruptions
+            Readiness probes                        Prevents traffic reaching unready pods
+            Rolling updates                         Replaces pods gradually
+
+                            ============= What about Rollback? =====================================
+
+           - If the new nodes fail, keep workloads on the old node group.
+           - If add-ons cause problems, investigate and restore compatible versions where supported.
+           - If application compatibility fails, roll back the application deployment.
+           - EKS control-plane minor-version upgrades cannot simply be downgraded. That's why
+              pre-upgrade testing is essential.
+                       =====================   interview -ready answer ==============================
+
+               "I would start with a pre-upgrade assessment, check deprecated APIs, back up important
+             resources and test the upgrade in staging. Then I would upgrade the EKS control plane one
+             minor version at a time, followed by the cluster add-ons. Next, I would introduce a new
+             node group and gradually migrate workloads using rolling replacement, Pod Disruption Budgets
+            and readiness probes. Finally, I would validate application availability, monitor metrics
+           and logs, and remove the old node group only after confirming stability. This approach
+           minimizes disruption and maintains service availability."
+
+    
+ II- What breaks most often when upgrading Kubernetes minor versions, and how do you catch it before 
+     it hits production?
+     
+     Compability issue – node level , app dependency , controllers etc etc 
+      Deprecated or removed apis 
+
+     - First I check the target k8s version’s deprecated and removed apis and scan all manifests ,helm charts
+     - Second I will the compatibility of eks add ons such vpc cni , kube proxy etc 
+     - Third I test the actual workload against the target k8s version…crash loop bacoff , pending pods…
+        Smoke test and monitor the app level metrics
+
+III- How do you handle a rollback if an EKS control plane upgrade causes unexpected issues?
+    ==============================================================================================
 
 
 
-                        
-      
 
 
 
 
+
+
+
+
+
+
+           
