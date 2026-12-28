@@ -256,6 +256,18 @@
          each based on its cause."
           
         C- Which component is actually responsible for deciding pod placement, and what does it evaluate?
+
+          The component responsible is the Kubernetes Scheduler (kube-scheduler).
+
+                  It decides which worker node is the best fit for a newly created pod.
+
+          What does it evaluate?
+              1. CPU and memory: Does the node have enough available resources?
+              2. Node selectors: Does the node have the required labels?
+              3. Taints and tolerations: Is the pod allowed to run on that node?
+              4. Node affinity: Does the node satisfy the pod's placement rules?
+              5. Pod affinity/anti-affinity: Should the pod run near or away from other pods?
+              6. Topology spread constraints: Are pods distributed appropriately across nodes or AZs?
   5-
        ==========================================================================================================
 
