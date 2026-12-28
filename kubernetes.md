@@ -153,11 +153,53 @@
           expose applications. In production, I generally use ClusterIP for internal services and an ALB 
           through the AWS Load Balancer Controller for external HTTP/HTTPS traffic."
           
-          A- 
-        
-         B-
+          A- How does a LoadBalancer Service on EKS actually get an external IP — what's happening behind the scenes?
 
+            when you create a Kubernetes Service with type: LoadBalancer in EKS, Kubernetes communicates with
+            AWS through the cloud integration to provision a load balancer.
 
+            Here's what happens behind the scenes:
+             1. You create the Service: You apply a YAML file with type: LoadBalancer.
+             2. Kubernetes detects the request: It recognizes that an external load balancer is needed.
+             3. AWS provisions the load balancer: The AWS cloud integration provisions an AWS Network Load
+                 Balancer (NLB) by default in the standard configuration.
+             4. AWS assigns an address: The load balancer receives a DNS name, which resolves to its 
+                public IP addresses if configured as internet-facing.
+             5. Traffic reaches your application: The load balancer forwards traffic to your Kubernetes 
+               Service endpoints and pods.
+ 
+         B- If you have 50 microservices, would you give every one a LoadBalancer Service? Why or why not?
+         
+             No. I would not give all 50 microservices a LoadBalancer Service because it would increase 
+             AWS costs and create unnecessary infrastructure.
+
+             What would I do instead?
+                  I would use:
+             1. ClusterIP: Give each microservice an internal ClusterIP Service for communication within Kubernetes.
+             2. One ALB: Use an AWS Application Load Balancer to receive external traffic.
+             3. Ingress: Use Kubernetes Ingress rules to route traffic to the correct microservice based 
+             on URL paths or hostnames.
+
+             Interview-ready answer
+             "I wouldn't create a LoadBalancer Service for every microservice because it would increase cost 
+             and infrastructure complexity. Instead, I would expose internal services using ClusterIP and use
+             an ALB with the AWS Load Balancer Controller and Ingress rules to route external traffic to the 
+             appropriate microservices."
+             
+        C- How does an Ingress relate to these three Service types — does it replace them?
+           No. Ingress does not replace the three Service types. It works alongside them.
+
+           Think of Ingress as the traffic-routing rule, while a Service provides access to your application pods.
+               How they work together
+           1. Ingress: Defines how external HTTP/HTTPS traffic should be routed.
+           2. LoadBalancer: Provides the external entry point, commonly an AWS ALB.
+           3. ClusterIP: Provides internal access to the application pods.
+           4. NodePort: Can be used as a backend exposure mechanism in certain Ingress controller configurations.
+
+        Interview-ready answer
+        "Ingress does not replace Kubernetes Services. It defines external HTTP/HTTPS routing rules, while Services
+        provide stable access to application pods. In EKS, I can use an ALB managed by the AWS Load Balancer
+        Controller to route traffic through Ingress to multiple ClusterIP Services."
 
   4-
   5-
