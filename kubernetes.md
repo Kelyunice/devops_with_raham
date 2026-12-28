@@ -201,7 +201,61 @@
         provide stable access to application pods. In EKS, I can use an ALB managed by the AWS Load Balancer
         Controller to route traffic through Ingress to multiple ClusterIP Services."
 
-  4-
+  4-   "When a pod is stuck in Pending, I first run kubectl describe pod and inspect the Events section to 
+        identify the scheduling problem. Then I check node health, available CPU and memory, taints, tolerations,
+        node selectors and persistent volume claims. Once I identify the cause, I fix the configuration or 
+        increase cluster capacity and verify that the pod becomes Running and Ready."
+
+        A- What's the difference between a scheduling failure and an image pull failure — how do the 
+           symptoms differ in kubectl describe?
+
+          - Scheduling failure: Kubernetes cannot find a suitable worker node for the pod.
+             Status: Pending
+
+               Events:
+               Warning FailedScheduling
+                0/3 nodes are available:
+               Insufficient cpu
+          - Image pull failure: Kubernetes has assigned the pod to a node, but cannot download the container image.
+               Status: Pending
+
+               Container State: Waiting
+               Reason: ImagePullBackOff
+
+               Events:
+              Warning Failed
+              Failed to pull image
+
+          Interview-ready answer
+           "Scheduling failure occurs when Kubernetes cannot find a suitable node for the pod, usually because of 
+             insufficient resources or scheduling constraints. Image pull failure happens after scheduling, when 
+            the node cannot download the container image due to an incorrect image reference, authentication or
+            network issues."
+        B- How would insufficient node resources show up here versus a taint/toleration mismatch?
+
+           - Insufficient node resources
+           
+           Warning  FailedScheduling
+            0/3 nodes are available:
+           3 Insufficient cpu. or 3 Insufficient memory.
+          
+          Increase worker node capacity, Add more nodes, Reduce pod resource requests if appropriate
+
+          - Taint/toleration mismatch
+
+             Warning  FailedScheduling
+             0/3 nodes are available:
+             3 node(s) had untolerated taint
+
+          - Add the appropriate toleration to the pod Or remove the taint if it is no longer needed.
+
+         Interview-ready answer
+         "I would run kubectl describe pod and inspect the Events section. If I see Insufficient cpu or 
+         Insufficient memory, I know the nodes lack sufficient resources. If I see untolerated taint,
+         I know the pod cannot schedule because it doesn't tolerate the node's taint. I would address 
+         each based on its cause."
+          
+        C- Which component is actually responsible for deciding pod placement, and what does it evaluate?
   5-
        ==========================================================================================================
 
