@@ -86,3 +86,5 @@ helm version
     7- check if kyverno is working
        kubectl get policyreport -A
     8- Configure alerts so that if any pod crashes we can get alerts
+       you can configure alerts on grafana as well
+           Alerting ==>> Alert tools 
