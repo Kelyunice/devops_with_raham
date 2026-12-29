@@ -78,5 +78,11 @@ helm version
          sudo dnf install git -y (since bastion is on amazon linux not ubuntu)
         git clone https://github.com/devopsbyraham/self-healing-app.git
         sudo dnf install tree -y
-        edit your deployment manifest with the correct image built
-   
+        edit your deployment manifest with the correct image built, and also the argocd app file with
+            the right repo then apply  ==>> kubectl apply -f argocd/application.yaml
+
+        Continous Delivery is when it is manually
+        Continous deployment when it is automated
+    7- check if kyverno is working
+       kubectl get policyreport -A
+    8- Configure alerts so that if any pod crashes we can get alerts
