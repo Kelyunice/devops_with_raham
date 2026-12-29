@@ -47,7 +47,7 @@
    - build the docker image faster with buildx
    - log in to dockerhub and push the image to DockerHub
    - Do a smoke test 
- =======================  CD ----------------------------
+    =======================  CD ----------------------------
     install 3 tools for Cd
 
       1- ArgoCd
