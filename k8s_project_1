@@ -1,7 +1,8 @@
 
 - workflow for infrastructure creation
 - workflow for CI
-- workflow for CD
+- workflow for Argocd
+- workflow for deployment (self healing app)
 
 
 1- Terraform tried to recreate the existing EKS cluster.
@@ -73,5 +74,8 @@ helm version
     5- install kyvernao
        install the image policy 
        install the credentals policy
-    6- 
+    6- clone the self healing repo from devopsbyraham
+         sudo dnf install git -y (since bastion is on amazon linux not ubuntu)
+        git clone https://github.com/devopsbyraham/self-healing-app.git
+        sudo dnf install tree -y
    
