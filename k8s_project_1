@@ -66,4 +66,12 @@
 chmod 700 get_helm.sh
 ./get_helm.sh
 helm version
+
+    4- install argocd , metric server, get ardocd password by running the command, install stack and 
+       expose the app load balancer througha patch
+
+    5- install kyvernao
+       install the image policy 
+       install the credentals policy
+    6- 
    
