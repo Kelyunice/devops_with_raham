@@ -1,3 +1,9 @@
+
+- workflow for infrastructure creation
+- workflow for CI
+- workflow for CD
+
+
 1- Terraform tried to recreate the existing EKS cluster.
     Changed the cluster name from raham-cluster-1 to raham-cluster-2.
     
@@ -32,4 +38,20 @@
 11- GitHub Actions needed permission to request an OIDC token.
     Ensured the workflow had id-token: write permission.
 
+    ============================= CI ===============================================
+   - Install trivy
+   - scan operating system
+   - I give permissions to runners
+   - scan docker files with hadolint
+   - build the docker image faster with buildx
+   - log in to dockerhub and push the image to DockerHub
+   - Do a smoke test 
+ =======================  CD ----------------------------
+    install 3 tools for Cd
 
+      1- ArgoCd
+      2- Prometheuse and Grafana
+      3- Keyvano
+
+
+   
