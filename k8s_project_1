@@ -53,5 +53,17 @@
       2- Prometheuse and Grafana
       3- Keyvano
 
+    1- first connect your bastion server
+      cp "/mnt/c/Users/user/Downloads/DOCKER INSTALLER/dev-new-key.pem" ~/chmod 400 ~/dev-new-key.pem
+      ssh -i ~/dev-new-key.pem ec2-user@13.212.88.68
 
+      install eksctl and kubectl
+      aws eks update-kubeconfig --region ap-southeast-1 --name raham-cluster-2
+    
+    2-  
+    3- intsall helms
+        curl -fsSL -o get_helm.sh https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3
+chmod 700 get_helm.sh
+./get_helm.sh
+helm version
    
