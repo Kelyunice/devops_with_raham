@@ -78,4 +78,5 @@ helm version
          sudo dnf install git -y (since bastion is on amazon linux not ubuntu)
         git clone https://github.com/devopsbyraham/self-healing-app.git
         sudo dnf install tree -y
+        edit your deployment manifest with the correct image built
    
