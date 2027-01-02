@@ -1769,14 +1769,100 @@ Interview Date: 19 December 2026
           
 🔹 4. CI/CD + Compliance
 • 7. How do you add approvals and an auditable release trail?
+          I use GitHub branch protection and environment approval rules to control production
+          releases. I maintain an auditable release trail using Git tags, commit SHAs,
+          Docker image versions and GitHub Actions deployment logs.
+
+          Approvals control who can release; Git history and pipeline logs provide the audit trail.
+
+         GitHub Actions, protected environments and Git history.
+        1. Require approvals: Configure GitHub Environment protection rules so a designated 
+           reviewer must approve before production deployment.
+        2. Protect branches: Require pull requests and code reviews before merging into the main branch.
+        3. Use version tags: Tag releases, for example v1.0.0, so every deployment has an 
+            identifiable version.
+        4. Keep deployment logs: GitHub Actions records who triggered a workflow, who approved it
+           and whether deployment succeeded.
+        5. Maintain release records: Record the commit SHA, Docker image tag and deployment details.
+        
 • 8. How do you sign and verify artifacts?
+       "I use Cosign to sign container images after building them and verify their signatures 
+       before deployment. This ensures that only trusted and authentic images are deployed into production."
+
+         How does it work?
+       1. Build your Docker image.
+       2. Push the image to Docker Hub or another registry.
+       3. Sign the image using Cosign.
+       4. Before deployment, verify the signature.
+       5. Only deploy images that pass verification.
 
 🔹 5. Cloud + Infrastructure
 • 9. How do you design DR with clear RTO and RPO?
-• 10. Explain least-privilege IAM with a real example.
+        DR (Disaster Recovery) is a plan for restoring systems after a major failure.
+        
+       I design disaster recovery by defining clear RTO and RPO targets, choosing an appropriate 
+       recovery strategy, automating backups and replication, and regularly testing failover and recovery."
 
+       I design it using these steps:
+     1. Define RTO: Recovery Time Objective — how long the system can be down.
+     2. Define RPO: Recovery Point Objective — how much data loss is acceptable, measured in time.
+     3. Choose a DR strategy:
+        - Backup and restore.
+        - Pilot light.
+        - Warm standby.
+        - Multi-site active-active.
+     4. Automate backups: Regularly back up databases, application data and infrastructure configurations.
+     5. Choose a recovery region: Prepare another AWS region to host the application if the 
+        primary region fails.
+     6. Test the DR plan: Regularly simulate failures to confirm that recovery works.
+
+        Practical example
+          Imagine an application running in AWS Singapore.
+        - RTO = 1 hour: The application must be restored within one hour.
+        - RPO = 15 minutes: We can afford to lose at most 15 minutes of data.
+       
+• 10. Explain least-privilege IAM with a real example.
+        Least-privilege IAM means giving a user or service only the permissions it needs to
+        perform its job, and nothing more.
+
+        I implement least-privilege IAM by granting users and services only the permissions required 
+        for their tasks. For example, a GitHub Actions pipeline that pushes images to ECR receives 
+        only the necessary ECR permissions rather than full AWS administrator access.
+
+        Real AWS example
+       Imagine you have a DevOps engineer who needs to upload Docker images to Amazon ECR.
+
+       Instead of giving them AdministratorAccess, you create an IAM policy that allows only the 
+       necessary ECR actions, such as:
+        - Authenticate to ECR.
+        - Upload Docker image layers.
+        - Push Docker images.
+        - Check repository details.
+
+      You don't give them permission to:
+        - Delete EC2 instances.
+        - Create IAM users.
+        - Modify VPCs.
+        - Access unrelated AWS services.
+        
 🔹 6. Terraform + IaC
 • 11. How do you manage state for many environments?
+
+       when managing Terraform state across multiple environments (Dev, Staging and Production), 
+       I use a remote backend such as Amazon S3.
+
+       I manage Terraform state using an S3 remote backend with separate state files for 
+       Dev, Staging and Production. I enable state locking, versioning and IAM access 
+       controls to prevent conflicts and protect infrastructure state.
+       
+      How I manage it
+     1. Remote state: Store Terraform state in an S3 bucket instead of locally.
+     2. Separate state files: Give each environment its own state file.
+     3. State locking: Use locking to prevent two people or pipelines from modifying
+       the same state simultaneously.
+     4. Versioning: Enable S3 versioning so previous state versions can be recovered.
+     5. Access control: Use IAM policies to restrict who can access or modify each environment's state.
+      
 • 12. How do you enforce guardrails with policy as code?
 
 🔹 7. Monitoring + Observability
