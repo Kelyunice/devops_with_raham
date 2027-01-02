@@ -1669,8 +1669,111 @@ XII-  How do you manage Helm chart dependencies (subcharts) for a microservices 
 
 Remember: Chart.yaml defines dependencies, Chart.lock locks their resolved versions, and helm dependency build reproduces them.
 
+==============================================================================================================================
 
 
+Company: HSBC
+Role: DevOps Engineer
+Experience Required: 4–8 Years
+Interview Mode: Virtual
+Interview Date: 19 December 2026
+
+🔹 1. Linux + Shell Scripting
+• 1. How do you investigate a slow transaction-processing host?
+        1. Check CPU usage: Use top or htop to see if the CPU is overloaded.
+        2. Check memory: Use free -h to identify memory shortages or swapping.
+        3. Check disk I/O: Use iostat to see whether the disk is slow or overloaded.
+        4. Check network: Look for high latency, packet loss, or connectivity issues.
+        5. Check application logs: Look for errors, timeouts, or slow transactions.
+        6. Check database performance: Investigate slow queries, locks, and connection bottlenecks.
+        7. Check running processes: Identify processes consuming excessive resources.
+        
+• 2. Write a Bash script to monitor disk and alert before it fills.
+
+     
+      #!/bin/bash
+
+      THRESHOLD=80
+
+      df -P -x tmpfs -x devtmpfs | awk 'NR>1 {print $5, $6}' | while read usage mount
+      do
+          usage=${usage%\%}
+
+           if [ "$usage" -ge "$THRESHOLD" ]; then
+              echo "WARNING: Disk usage on $mount is ${usage}%!"
+           else
+               echo "OK: Disk usage on $mount is ${usage}%."
+           fi
+       done
+
+       chmod +x disk-monitor.sh
+       ./disk-monitor.sh
+       
+🔹 2. Docker + Containers
+• 3. How do you build secure, minimal images? (best Dockerfile practices)
+
+       1. Use small base images: Choose images like alpine or distroless.
+       2. Use multi-stage builds: Keep build tools out of the final image.
+       3. Avoid running as root: Create and use a non-root user.
+       4. Scan for vulnerabilities: Use tools like Trivy.
+       5. Use specific image tags: Avoid the latest tag.
+       6. Remove unnecessary files: Don't include temporary files, caches or development dependencies.
+       7. Use trusted base images: Download images from official and verified sources.
+       
+• 4. How do you troubleshoot CrashLoopBackOff?
+       1- Check pod status
+       2- Describe the pod
+       3- Check container logs - kubectl logs(pod name)
+       4- Check previous container logs- kubectl logs (pod name) --previous
+       5. Check configuration: Verify environment variables, ConfigMaps, Secrets and volume mounts.
+       6. Check resource limits: Ensure the container has enough CPU and memory.
+       7. Fix the problem and redeploy.
+
+            Common causes:
+         - Application errors.
+         - Incorrect configuration.
+         - Missing environment variables.
+         - Insufficient memory (OOMKilled).
+         - Failed liveness probes.
+         
+🔹 3. Kubernetes
+• 5. How do you run stateful workloads reliably?
+          1. StatefulSets: Manage applications that need stable identities and persistent storage,
+             such as databases.
+          2. Persistent Volumes (PV): Provide storage that survives pod restarts.
+          3. Persistent Volume Claims (PVC): Allow pods to request storage.
+          4. StorageClasses: Dynamically provision storage.
+          5. Backups: Regularly back up data to prevent data loss.
+          6. Readiness and liveness probes: Monitor application health.
+          7. Replication: Run multiple replicas where the application supports it.
+            
+             Example: For a MySQL database, I would use a StatefulSet with a PVC so that if 
+                      the pod restarts, it can reconnect to its existing data.
+
+             Remember: StatefulSet manages the pod identity, while persistent storage protects the data
+
+         
+• 6. How do you enforce pod security and resource limits?
+
+🔹 4. CI/CD + Compliance
+• 7. How do you add approvals and an auditable release trail?
+• 8. How do you sign and verify artifacts?
+
+🔹 5. Cloud + Infrastructure
+• 9. How do you design DR with clear RTO and RPO?
+• 10. Explain least-privilege IAM with a real example.
+
+🔹 6. Terraform + IaC
+• 11. How do you manage state for many environments?
+• 12. How do you enforce guardrails with policy as code?
+
+🔹 7. Monitoring + Observability
+• 13. How do you design alerting that teams trust?
+• 14. How do you investigate with logs, metrics and traces?
+
+🔹 8. Scenario
+• 15. A cross-region failover is slow. How do you make it reliable?
+• 16. Write a script to health-check a service and restart on failure.
 
 
 
