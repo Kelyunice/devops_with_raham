@@ -1864,9 +1864,53 @@ Interview Date: 19 December 2026
      5. Access control: Use IAM policies to restrict who can access or modify each environment's state.
       
 • 12. How do you enforce guardrails with policy as code?
+        Policy as Code means defining security and compliance rules in code and automatically 
+        enforcing them.
 
+        I use tools such as OPA (Open Policy Agent), Checkov and Kyverno.
+
+        I enforce guardrails using Policy as Code tools such as OPA, Checkov and Kyverno. 
+        I integrate policies into CI/CD pipelines to automatically detect and block insecure 
+        infrastructure configurations before deployment."
+
+          How I enforce guardrails
+         1. Define policies: Set rules for what developers can and cannot deploy.
+         2. Integrate into CI/CD: Run policy checks before deployment.
+         3. Block violations: Reject deployments that break the rules.
+         4. Monitor compliance: Keep records of policy violations.
+
+      I use tools such as OPA (Open Policy Agent), Checkov and Kyverno.
+
+         Imagine a developer creates a Terraform configuration that allows SSH access from anywhere (0.0.0.0/0).
+
+         I can use Checkov or OPA to detect this security violation and fail the pipeline before
+         the infrastructure is deployed.
+
+        For Kubernetes, I can use Kyverno to prevent privileged containers from running
+        
 🔹 7. Monitoring + Observability
 • 13. How do you design alerting that teams trust?
+        designing alerting that teams trust means creating alerts that are accurate, actionable and not noisy.
+
+        I design reliable alerting using Prometheus and Alertmanager. I define meaningful thresholds,
+        classify alerts by severity, route them to the responsible teams and continuously reduce false
+        positives and alert fatigue."
+
+           How I do it
+        1. Set meaningful thresholds: Alert when CPU, memory or disk usage reaches critical levels.
+        2. Avoid false alarms: Use appropriate thresholds and alert conditions.
+        3. Set severity levels: Classify alerts as Warning, Critical or Informational.
+        4. Include useful details: Show the affected service, problem and possible cause.
+        5. Route alerts correctly: Send alerts to the responsible team through Slack, email or PagerDuty.
+        6. Monitor and improve: Review alerts regularly and remove unnecessary notifications.
+
+            Real DevOps example
+       Using Prometheus and Alertmanager:
+          - Disk usage above 80% → Warning.
+          - Disk usage above 90% → Critical.
+          - Application unavailable → Critical.
+
+  
 • 14. How do you investigate with logs, metrics and traces?
 
 🔹 8. Scenario
