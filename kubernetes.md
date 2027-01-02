@@ -1091,12 +1091,12 @@
            here we have 2 env . The blue the old env and green the new env
     =========================================================================================================
 
-                  POD IDENTITY 9Alternetive is IRSA through OIDC identity provider, it is used if works and env don't support PI) 
+                  POD IDENTITY (Alternetive is IRSA through OIDC identity provider, it is used if works and env don't support PI) 
          1-  Usually when we build an image we push it to ECR or any private image registry. 
           
              NEVER USE LATEST IMAGE in prod, always use a version tag
 
-        2- when we have pods running in the back(service), we nee to upload the data to S3. How can we give access 
+        2- when we have pods running in the back(service), we need to upload the data to S3. How can we give access 
            to a specific pod only to upload data to S3
 
            We can use EKS POD IDENTITY
@@ -1754,7 +1754,19 @@ Interview Date: 19 December 2026
 
          
 • 6. How do you enforce pod security and resource limits?
+             I enforce pod security using Kyverno policies to prevent insecure configurations, 
+             such as privileged containers and running as root. I also define CPU and memory 
+             requests and limits in deployment manifests to ensure workloads use resources responsibly.
 
+             Define CPU and memory requests and limits in your deployment YAML.
+
+       1. Pod security
+          - Use Kyverno to enforce security policies.
+          - Prevent containers from running as root.
+          - Prevent privileged containers.
+          - Restrict which container images can be deployed.
+          - Enforce Kubernetes Pod Security Standards.
+          
 🔹 4. CI/CD + Compliance
 • 7. How do you add approvals and an auditable release trail?
 • 8. How do you sign and verify artifacts?
