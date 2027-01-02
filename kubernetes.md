@@ -1913,9 +1913,151 @@ Interview Date: 19 December 2026
   
 • 14. How do you investigate with logs, metrics and traces?
 
+      I use the three pillars of observability: Logs, Metrics and Traces to investigate application problems.
+
+       - Logs = What happened?
+       - Metrics = How much or how often?
+       - Traces = Where did the request spend time?
+
+       I investigate incidents by combining logs, metrics and distributed traces. Metrics help identify 
+       performance issues, logs explain errors, and traces show where requests are delayed across services. 
+       Together, they help me identify the root cause faster."
+
+      1. Logs – What happened?
+         Logs show individual events, errors and application messages.
+
+         Example: Check application logs to find database connection errors. 
+                Tools: ELK Stack, Loki, CloudWatch.
+     
+     2. Metrics – How is the system performing?
+        Metrics show numerical measurements of system performance.
+
+        Example: Check CPU, memory, request rate and error rate to identify resource problems.
+                Tools: Prometheus, Grafana.
+                
+     3. Traces – Where did the request slow down?
+         Traces follow a request as it travels through different services.
+
+        Example: A request passes through the frontend, backend and database. 
+        Tracing helps identify which service is causing the delay.
+
+        Tools: Jaeger, Zipkin, OpenTelemetry.
+
+          Real-world example
+       Imagine your application is responding slowly.
+        - Metrics: Prometheus shows high response times.
+        - Logs: Loki shows database timeout errors.
+        - Traces: Jaeger shows that most of the delay happens during the database call
+
+      
 🔹 8. Scenario
 • 15. A cross-region failover is slow. How do you make it reliable?
+
+       "I improve cross-region failover by continuously replicating data, pre-provisioning 
+       infrastructure, implementing automated health checks and traffic routing, and regularly
+       testing disaster recovery to meet RTO and RPO targets.
+
+       1. Replicate data: Continuously replicate databases and important files to the secondary AWS region.
+       2. Prepare infrastructure: Use Terraform to provision the recovery environment in advance.
+       3. Use health checks: Monitor the primary region to detect failures quickly.
+       4. Automate failover: Use Route 53 health checks and DNS failover to redirect traffic.
+       5. Keep configurations consistent: Ensure both regions have matching application versions and configurations.
+       6. Test regularly: Perform disaster recovery drills to identify delays and failures.
+       7. Monitor RTO and RPO: Ensure recovery meets the agreed recovery time and data-loss targets.
+
+            Real AWS example
+           If your application runs in Singapore (ap-southeast-1) and the region fails:
+         - Traffic is redirected to Mumbai (ap-south-1).
+         - The application runs using the pre-provisioned infrastructure.
+         - The database uses replicated data.
+         
 • 16. Write a script to health-check a service and restart on failure.
+
+cat <<'EOF' > service-health.sh
+#!/bin/bash
+
+SERVICE="nginx"
+
+if systemctl is-active --quiet "$SERVICE"; then
+    echo "OK: $SERVICE is running."
+else
+    echo "WARNING: $SERVICE is down. Restarting..."
+
+    sudo systemctl restart "$SERVICE"
+
+    if systemctl is-active --quiet "$SERVICE"; then
+        echo "SUCCESS: $SERVICE restarted successfully."
+    else
+        echo "ERROR: Failed to restart $SERVICE."
+    fi
+fi
+EOF
+
+===========================================================================================
+
+  Guardrails in Terraform and Infrastructure as Code (IaC).
+
+Guardrails are rules and restrictions put in place to prevent developers from creating 
+insecure, incorrect or non-compliant infrastructure.
+
+Real AWS example
+ Imagine a developer is using Terraform to create an EC2 instance.
+
+You can establish guardrails such as:
+- Do not allow public SSH access (0.0.0.0/0).
+- Do not allow unapproved EC2 instance types.
+- Require encryption for EBS volumes.
+- Require mandatory resource tags.
+- Prevent deletion of critical production resources.
+
+=================================================================================
+
+   what is DHCP
+
+      DHCP (Dynamic Host Configuration Protocol) is a network protocol that automatically
+      assigns IP addresses to devices connected to a network.
+
+         How it works
+       Imagine you connect your laptop to Wi-Fi.
+       1. Your laptop requests network configuration.
+       2. The DHCP server offers an available IP address.
+       3. Your laptop accepts the offer.
+       4. The DHCP server confirms the assignment.
+
+          DHCP also provides:
+       - Subnet mask.
+       - Default gateway.
+       - DNS server address.
+
+           Real example
+        Your laptop might automatically receive:
+       - IP address: 192.168.1.10
+       - Subnet mask: 255.255.255.0
+       - Gateway: 192.168.1.1
+       - DNS: 8.8.8.8
+   
+   What is a Proxy server
+
+        a Proxy Server is an intermediary between a client and another server. It receives 
+        requests from the client and forwards them to the destination server.
+
+        How it works
+          Imagine you want to access a website:
+        1. Your computer sends a request to the proxy server.
+        2. The proxy forwards the request to the website.
+        3. The website sends its response back to the proxy.
+        4. The proxy forwards the response to your computer.
+
+        Types of proxy servers
+       - Forward Proxy: Sits between clients and the internet.
+       - Reverse Proxy: Sits between users and backend servers.
+
+       Real DevOps example
+         You deploy an application with Nginx as a reverse proxy.
+
+       Nginx receives incoming traffic and forwards it to your backend application.
+
+   =======================================================================================
 
 
 
